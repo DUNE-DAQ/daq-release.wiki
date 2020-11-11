@@ -8,16 +8,18 @@ The `v2.0.0` primary focus is the daq applications command interface.
    * validate application/module configuration against the schema
 1. Consolidate daq package structure and cmake files.
 
-# Packages
+# Ingredients
 
-* daq-buildtools - John, Alessandro
-* moo - Brett
-* daq-cmake - John, Alessandr0
-* ers - Alessandro
-* cmdlib - Roland
-* restcmd - Roland
-* filecmd - Brett
-* appfwk - Marco, Eric, Alessandro
-* listrev - Kurt
+| Package        | Responsible             |
+|----------------|-------------------------|
+| daq-buildtools | John, Alessandro        |
+| daq-cmake      | John, Alessandro        |
+| moo            | Brett                   |
+| ers            | Alessandro              |
+| cmdlib         | Roland                  |
+| restcmd        | Roland                  |
+| filecmd        | Brett                   |
+| appfwk         | Alessandro, Marco, Eric |
+| listrev        | Kurt                    |
 
 **Work in progress**
