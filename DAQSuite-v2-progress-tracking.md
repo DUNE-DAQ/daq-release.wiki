@@ -1,4 +1,4 @@
-# Release Objectives
+## Release Objectives
 
 The `v2.0.0` primary focus is the daq applications command interface.
 
@@ -8,18 +8,41 @@ The `v2.0.0` primary focus is the daq applications command interface.
    * validate application/module configuration against the schema
 1. Consolidate daq package structure and cmake files.
 
-# Ingredients
+## Ingredients
 
-| Package        | Responsible             |
-|----------------|-------------------------|
-| daq-buildtools | John, Alessandro        |
-| daq-cmake      | John, Alessandro        |
-| moo            | Brett                   |
-| ers            | Alessandro              |
-| cmdlib         | Roland                  |
-| restcmd        | Roland                  |
-| filecmd        | Brett                   |
-| appfwk         | Alessandro, Marco, Eric |
-| listrev        | Kurt                    |
+| Package        | Current Branch/Tag | Responsible             |
+| ---            | ---                | ---                     |
+| daq-buildtools | 1.2.1              | John, Alessandro        |
+| moo            | 0.3.0              | Brett                   |
+| ers            | v1.0.0             | Alessandro              |
+| cmdlib         | master             | Roland                  |
+| restcmd        | master             | Roland                  |
+| filecmd        | master             | Brett                   |
+| appfwk         | devel              | Alessandro, Marco, Eric |
+| listrev        | devel               | Kurt                    |
 
-**Work in progress**
+
+| daq-cmake      | John, Alessandro                         |
+
+## Schema and code generation
+Add status and actons
+* Feedback from Kurt/Marco
+
+## moo
+Add status and actons
+
+## Command interface
+Add status and actons
+
+### cmdlib
+### restcmd
+### filecmd
+### Testing
+
+## Buildtools
+Add status and actons
+
+### Python environment
+### codegen integration
+
+## Testing instructions
