@@ -1,4 +1,4 @@
-# Release Objective
+# Release Objectives
 
 The `v2.0.0` primary focus is the daq applications command interface.
 
@@ -7,5 +7,17 @@ The `v2.0.0` primary focus is the daq applications command interface.
    * define the parameter set from a schema and generate the corresponding C++ code from it 
    * validate application/module configuration against the schema
 1. Consolidate daq package structure and cmake files.
+
+# Packages
+
+* daq-buildtools - John, Alessandro
+* moo - Brett
+* daq-cmake - John, Alessandr0
+* ers - Alessandro
+* cmdlib - Roland
+* restcmd - Roland
+* filecmd - Brett
+* appfwk - Marco, Eric, Alessandro
+* listrev - Kurt
 
 **Work in progress**
