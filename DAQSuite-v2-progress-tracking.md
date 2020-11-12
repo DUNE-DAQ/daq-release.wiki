@@ -10,16 +10,16 @@ The `v2.0.0` primary focus is the daq applications command interface.
 
 ## Ingredients
 
-| Package        | Current Branch/Tag | Expected update | Reference Documentation                                                                             | Responsible             |
-| ---            | ---                | ---             | ---                                                                                                 | ---                     |
-| daq-buildtools | 1.2.1              |                 | [cmake macros](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake)             | John, Alessandro        |
-| moo            | 0.3.0              |                 | [oschema functions](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet) | Brett                   |
-| ers            | v1.0.0             | none            |                                                                                                     | Alessandro              |
-| cmdlib         | v1.0.0             |                 |                                                                                                     | Roland                  |
-| restcmd        | master             |                 |                                                                                                     | Roland                  |
-| filecmd        | master             |                 |                                                                                                     | Brett                   |
-| appfwk         | devel              |                 | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)  | Alessandro, Marco, Eric |
-| listrev        | devel              |                 |                                                                                                     | Kurt                    |
+| Package        | Current Branch/Tag | Expected update                                | Reference Documentation                                                                             | Responsible             |
+| ---            | ---                | ---                                            | ---                                                                                                 | ---                     |
+| daq-buildtools | 1.2.1              | daq-buildtools/daqcmake split, moo integration | [cmake macros](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake)             | John, Alessandro        |
+| moo            | 0.3.0              |                                                | [oschema functions](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet) | Brett                   |
+| ers            | v1.0.0             | none                                           |                                                                                                     | Alessandro              |
+| cmdlib         | v1.0.0             |                                                |                                                                                                     | Roland                  |
+| restcmd        | master             |                                                |                                                                                                     | Roland                  |
+| filecmd        | master             |                                                |                                                                                                     | Brett                   |
+| appfwk         | devel              |                                                | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)  | Alessandro, Marco, Eric |
+| listrev        | devel              |                                                |                                                                                                     | Kurt                    |
 
 
 ## Schema and code generation
