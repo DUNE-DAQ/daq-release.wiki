@@ -38,6 +38,8 @@ Add status and actons
 
 ### `cmdlib`
 
+- Insufficient user information provided in `README.md`. Expand or add a dedicated `doc/UserGuide.md` (or similar) document.
+- Is the structure of command files for `stdinCommandFacility` available somewhere? 
 - `v1.0.0` Tag is available, but the package version in CMakeLists.txt still declares version `0.0.0`
   ```cmake
   project(cmdlib VERSION 0.0.0)
@@ -45,12 +47,29 @@ Add status and actons
 
 ### `restcmd`
 
+- Minimal getting started information available in `README.md`, but in need of an update. Specifically:
+   - `Building and running examples` are simplified by updating to the next version of dbt;
+   - Missing specifications of command files. Clarify whether it's the same format used by `stdinCommandFacility`
+   - `send-cmd.py` section should be proposed first. Curl remains a low-level tool for debugging (?) but is not the recommended choice of weapon;
+   - Consider renaming `send-cmd` to `send-restcmd.py` for clarity;
+   - Provide more details about the interactive mode;
+   - Remove `python` from the `send-cmd.py` call examples as not needed (redundant with shebang+executable bit).
+   - Consider creating
 - Tag still pending. Current package version `0.0.0`
   ```cmake
   project(restcmd VERSION 0.0.0)
   ```
 
 ### `filecmd`
+
+- Documentation consolidation is needed.
+   - Missing specifications of command files. Clarify whether it's the same format used by `stdinCommandFacility`
+   
+
+- Tag still pending. Current package version `0.0.0`
+  ```cmake
+  project(restcmd VERSION 0.0.0)
+  ```
 
 ## Monitoring Interaface
 
