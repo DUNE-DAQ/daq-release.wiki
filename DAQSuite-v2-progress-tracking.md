@@ -34,7 +34,12 @@ Add status and actons
 
 ## Command interface
 
-Add status and actons
+The goal for the command interface and command facility infrastructure in the context of v2.0 is to provide simple and yest solid mechanism
+to send commands to daq applications and modules, to support their development. The requirements of the command user interface are  
+1. Define a command file format that describes a list of comamnd and the corresponding parameters to be sent to the daq application
+1. Support for interactive mode and automatic command injection
+1. Desirable: support for (python) scripting
+1. Clear user instructions and recommendations
 
 ### `cmdlib`
 
@@ -47,7 +52,7 @@ Add status and actons
 
 ### `restcmd`
 
-- Minimal getting started information available in `README.md`, but in need of an update. Specifically:
+- Minimal "getting started" information available in `README.md`, but in need of an update. Specifically:
    - `Building and running examples` are simplified by updating to the next version of dbt;
    - Missing specifications of command files. Clarify whether it's the same format used by `stdinCommandFacility`
    - `send-cmd.py` section should be proposed first. Curl remains a low-level tool for debugging (?) but is not the recommended choice of weapon;
@@ -63,24 +68,38 @@ Add status and actons
 ### `filecmd`
 
 - Documentation consolidation is needed.
+   - Missing "getting started" informations.  
+     Some documentation is available as part of `ddrepl` [link](https://brettviren.github.io/dune-daq-repl/ddrepl.html) but should be made available in the repo README or in a separate`doc/` document.
    - Missing specifications of command files. Clarify whether it's the same format used by `stdinCommandFacility`
-   
+      - Differences between `json` and `jsonstream`?
+- Clarify the role of `ddrepl`: external tool or should be moved into the repo?
+   - if external, clarfify the scope.
 
 - Tag still pending. Current package version `0.0.0`
   ```cmake
   project(restcmd VERSION 0.0.0)
+
   ```
+### Testing instructions
+- ???
 
 ## Monitoring Interaface
-
-### Testing
+- Lola?
 
 ## Buildtools
-
-Add status and actons
+* Documentation consolidation: `appfwk` wiki pages
+   * Location possibly confusing?
+   * Build instructions: OK
+   * Running and testing: OK
+   * Create DAQ Module + Running examples:
+      * Split the 2 sections, expand on moo support
+* DAQ functions documentation
+   * `daq-cmake` README file: Relocate? Expand? Update?
 
 ### Python environment
+* Integrated in the next dbt release.
 
 ### codegen integration
+* John?
 
 ## Testing instructions
