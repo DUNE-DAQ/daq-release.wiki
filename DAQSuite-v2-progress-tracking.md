@@ -16,8 +16,8 @@ The `v2.0.0` primary focus is the daq applications command interface.
 | daq-cmake      | 1.0.0              | moo cmake intergration | [cmake macros](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake)                     | John, Alessandro        |
 | moo            | 0.4.1              | ?                      | [oschema functions](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)         | Brett                   |
 | ers            | v1.0.0             | none                   |                                                                                                             | Alessandro              |
-| cmdlib         | v1.0.0             |                        |                                                                                                             | Roland                  |
-| restcmd        | master             | v1.0.0                 |                                                                                                             | Roland                  |
+| cmdlib         | develop            | v1.1.0?                |                                                                                                             | Roland                  |
+| restcmd        | develop            | v1.0.0                 |                                                                                                             | Roland                  |
 | filecmd        | master             | ?                      |                                                                                                             | Brett                   |
 | appfwk         | develop            | v2.0.0                 | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
 | listrev        | develop            |                        |                                                                                                             | Kurt                    |
