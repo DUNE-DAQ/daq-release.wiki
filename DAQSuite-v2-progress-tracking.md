@@ -64,7 +64,7 @@ Key questions:
       - Generic model information available here, but time consuming to process
         https://brettviren.github.io/moo/oschema.html
 
-* "How to generate command data code?"
+* "How to generate command data C++ code?"
   Note: while this stage is supposed to be hidden from user by cmake modules, information should be made available on the nderlying use of `moo render` and what ingredients (model, schema and template files) go into it
   - The example available in the above document seems to have fallen behind appfwk's `generate.sh` example.   
      An up-to-date example is needed.
