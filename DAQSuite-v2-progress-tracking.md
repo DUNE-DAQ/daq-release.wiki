@@ -30,8 +30,7 @@ These are deliverables of the Command and Configuration subsystem of CCM.
 # Command data model
 
 Release `v2.0` introduces a command data model for DAQ application commands based on the concept of schema.
-The `moo` python package provides the tools to define schemas and generate code and configuration based on them.
-
+The moo python package provides library functions that help make the creation of schema files a little easier, and it provides the tools to generate code and configuration based on the schema.  
 The associated deliverables in `v2.0` belong to two different groups: 
 1. Schema definition and (C++) code generation
 2. Support for creating daq module and application configuration / test files.
@@ -40,6 +39,11 @@ The distinction between the two is discussed in details in Kurt's [presentation]
 For each group, the deliverables consist of the tools (`moo` + specific daq extensions) to apply the model to DAQ Modules and the supporting documentation.
 
 ##  Schema and model creation
+
+In terms of tools, `moo`  has been used or a while by now, to demonstrate schema definition and code generation. 
+On the other hand the documentation available doesn't seem to clearly explain **at the appropriate level of detail**  
+what goes into creting a schema such that a developer has a control of every step.
+
 Instruction for creating schema/model files is avalable on the `moo` website:
 
 https://brettviren.github.io/moo/dunedaq-appfwk-schema.html
