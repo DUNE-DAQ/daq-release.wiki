@@ -1,6 +1,6 @@
 ## Release Objectives
 
-The `v2.0` release primary focus is the daq applications command interface and hanling of the associated data.
+The `v2.0` release primary focus is the daq applications command interface and handling of the associated data.
 These are deliverables of the Command and Configuration subsystem of CCM.
 
 1. Introduce a new interface to deliver commands to application/modules with a parameters defined via a schema.
@@ -30,14 +30,14 @@ These are deliverables of the Command and Configuration subsystem of CCM.
 # Command data model
 
 Release `v2.0` introduces a command data model for DAQ application commands based on the concept of schema.
-The `moo` python package provides the tools to define schemas and generated code and confguration based on them.
+The `moo` python package provides the tools to define schemas and generate code and configuration based on them.
 
 The associated deliverables in `v2.0` belong to two different groups: 
 1. Schema definition and (C++) code generation
-2. Support for creating daq modules and application configuration / test files.
+2. Support for creating daq module and application configuration / test files.
 
 The distinction between the two is discussed in details in Kurt's [presentation](https://indico.fnal.gov/event/46552/contributions/202585/attachments/137406/171266/IntroToCodeGenInDAQSuite2.0_13Nov2020.pdf) at the Nov. 16 coordination meeting.
-For each group, the deliverables consist in the tools (`moo` + specific daq extensions) to apply the model to DAQ Modules and the supporting documentation
+For each group, the deliverables consist of the tools (`moo` + specific daq extensions) to apply the model to DAQ Modules and the supporting documentation.
 
 ##  Schema and model creation
 Instruction for creating schema/model files is avalable on the `moo` website:
@@ -48,11 +48,11 @@ Similar information seem to available in the [`README.org`](https://github.com/D
 
 Key questions:
 * "How to create a new schema file":  
-   Both documents contain a fair mount of informaton, but with a certain lack of focus on some deatails:
+   Both documents contain a fair mount of information, but with a certain lack of focus on some details:
 
    - The schema definition structure section is confusing for people unfamiliar with jsonnet.
    - It is not clear if all the types made available by moo are suitable for DAQ modules.
-      - `mumpy` types are used in the example. Are they all usable or do some of them don't play well with code generation?
+      - `numpy` types are used in the example. Are they all usable or do some of them don't play well with code generation?
    - A complete schema example is missing (separated preamble and body)
    - Why the need for a sorted list of types? Could it handled behind the scenes? 
 
