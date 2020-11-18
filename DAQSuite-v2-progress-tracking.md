@@ -57,6 +57,7 @@ Key questions:
    - Why the need for a sorted list of types? Could it handled behind the scenes? 
 
 * "Model files, what are they?"
+  *Note*: this may be outdated. Model files seem to have disappeared in more recent examples than appfwk's
   - Model files are present in `appfwk/schema`, but are not mentioned in dunedaq-appfwk-schema (is that right?)
   - `appfwk/schema/appfwk-*-model.jsonnet` seem to have the only role to "join" `appfwk-model.jsonnet` with the specific model file. Is this needed?
   - General lack of explanation of the role of model files.
