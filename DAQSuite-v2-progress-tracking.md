@@ -1,12 +1,15 @@
 ## Release Objectives
 
-The `v2.0.0` primary focus is the daq applications command interface.
+The `v2.0` release primary focus is the daq applications command interface and hanling of the associated data.
+These are deliverables of the Command and Configuration subsystem of CCM.
 
-1. Introduce a new interface to deliver commands to application/modules with a well defined set of parameters.
-1. Provide tools to
-   - define the parameter set from a schema and generate the corresponding C++ code from it
-   - validate application/module configuration against the schema
-1. Consolidate daq package structure and cmake files.
+1. Introduce a new interface to deliver commands to application/modules with a parameters defined via a schema.
+2. Provide tools to:
+   - Define a command parameter set through a schema
+   - Generate the corresponding C++ containers and the code to serialise/deserialize them form the raw format (json)
+   - Create command configuration files
+   - Validate application/module configuration against schema
+3. Consolidate daq package structure and cmake files.
 
 ## Ingredients
 
@@ -21,26 +24,65 @@ The `v2.0.0` primary focus is the daq applications command interface.
 | filecmd        | master             | ?                      |                                                                                                             | Brett                   |
 | appfwk         | develop            | v2.0.0                 | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
 | listrev        | develop            |                        |                                                                                                             | Kurt                    |
+| opmonlin       | master?            |                        |                                                                                                             | Lola                    |
 
-## Schema and code generation
 
-Add status and actons
+# Command data model
 
-- Feedback from Kurt/Marco
+Release `v2.0` introduces a command data model for DAQ application commands based on the concept of schema.
+The `moo` python package provides the tools to define schemas and generated code and confguration based on them.
 
-## moo
+The associated deliverables in `v2.0` belong to two different groups: 
+1. Schema definition and (C++) code generation
+2. Support for creating daq modules and application configuration / test files.
 
-Add status and actons
+The distinction between the two is discussed in details in Kurt's [presentation](https://indico.fnal.gov/event/46552/contributions/202585/attachments/137406/171266/IntroToCodeGenInDAQSuite2.0_13Nov2020.pdf) at the Nov. 16 coordination meeting.
+For each group, the deliverables consist in the tools (`moo` + specific daq extensions) to apply the model to DAQ Modules and the supporting documentation
 
-## Command interface
+##  Schema and model creation
+Instruction for creating schema/model files is avalable on the `moo` website:
 
-The goal for the command interface and command facility infrastructure in the context of v2.0 is to provide simple and yest solid mechanism
+https://brettviren.github.io/moo/dunedaq-appfwk-schema.html
+
+Similar information seem to available in the [`README.org`](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/README.org) in `appfwk/schema`.
+
+Key questions:
+* "How to create a new schema file":  
+   Both documents contain a fair mount of informaton, but with a certain lack of focus on some deatails:
+
+   - The schema definition structure section is confusing for people unfamiliar with jsonnet.
+   - It is not clear if all the types made available by moo are suitable for DAQ modules.
+      - `mumpy` types are used in the example. Are they all usable or do some of them don't play well with code generation?
+   - A complete schema example is missing (separated preamble and body)
+   - Why the need for a sorted list of types? Could it handled behind the scenes? 
+
+* "Model files, what are they?"
+  - Model files are present in `appfwk/schema`, but are not mentioned in dunedaq-appfwk-schema (is that right?)
+  - `appfwk/schema/appfwk-*-model.jsonnet` seem to have the only role to "join" `appfwk-model.jsonnet` with the specific model file. Is this needed?
+  - General lack of explanation of the role of model files.
+      - Generic model information available here, but time consuming to process
+        https://brettviren.github.io/moo/oschema.html
+
+* "How to generate command data code?"
+  Note: while this stage is supposed to be hidden from user by cmake modules, information should be made available on the nderlying use of `moo render` and what ingredients (model, schema and template files) go into it
+  - The example available in the above document seems to have fallen behind appfwk's `generate.sh` example.   
+     An up-to-date example is needed.
+   - Also, the use of `moo render` in appfwk and other examples (`listrev`, `ddpdemo`) are not consistent. Which one is an up-to-date reference?
+
+## Command data object creation
+
+\<To do \>
+
+
+## Command facility infrastructure
+
+The goal for the command facility infrastructure in the `v2.0` context is to provide simple and yest solid mechanism
 to send commands to daq applications and modules, to support their development. The requirements of the command user interface are
 
-1. Define a command file format that describes a list of comamnd and the corresponding parameters to be sent to the daq application
-1. Support for interactive mode and automatic command injection
-1. Desirable: support for (python) scripting
-1. Clear user instructions and recommendations
+1. Define a command file format that describes a list of comamnd and the corresponding parameters to be sent to a daq application
+2. Support for interactive mode and automatic command injection
+3. Desirable: support for (python) scripting
+4. Clear user instructions and recommendations
 
 ### `cmdlib`
 
@@ -81,34 +123,16 @@ to send commands to daq applications and modules, to support their development. 
 
   ```cmake
   project(restcmd VERSION 0.0.0)
-
   ```
-
-### Testing instructions
-
-- ???
 
 ## Monitoring Interaface
 
-- Lola?
+- Code available at https://github.com/Lola-Stankovic/opmonlib
+- Includes file and influxdb backend. Influx's to be moved to different repo (plugin)
+- Introduce a standard DAQModule interface to automatically provide for the right context.
 
 ## Buildtools
 
-- Documentation consolidation: `appfwk` wiki pages
-  - Location possibly confusing?
-  - Build instructions: OK
-  - Running and testing: OK
-  - Create DAQ Module + Running examples:
-    - Split the 2 sections, expand on moo support
-- DAQ functions documentation
-  - `daq-cmake` README file: Relocate? Expand? Update?
-
-### Python environment
-
-- Integrated in the next dbt release.
-
-### codegen integration
-
-- John?
-
-## Testing instructions
+- [X] Python environment added to daq-builtools development area
+- [x] Cmake modules split from daq-builtools
+- [ ] `moo` integration with `daq-cmake` functions
