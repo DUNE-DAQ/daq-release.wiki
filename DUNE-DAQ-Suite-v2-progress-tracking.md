@@ -11,6 +11,20 @@ These are deliverables of the Command and Configuration subsystem of CCM.
    - Validate application/module configuration against schema
 3. Consolidate daq package structure and cmake files.
 
+## Table of Content
+- [Release Objectives](#release-objectives)
+- [Table of Content](#table-of-content)
+- [Packages](#packages)
+  - [Postponed](#postponed)
+- [Command data model](#command-data-model)
+  - [Schema and model creation](#schema-and-model-creation)
+  - [Command data object creation](#command-data-object-creation)
+- [Command facility infrastructure](#command-facility-infrastructure)
+  - [`cmdlib`](#cmdlib)
+  - [`restcmd`](#restcmd)
+  - [`filecmd`](#filecmd)
+- [Monitoring Interface](#monitoring-interface)
+- [Buildtools](#buildtools)
 ## Packages
 
 | Package        | Current Branch/Tag | Expected update                           | Reference Documentation                                                                                     | Responsible             |
@@ -22,8 +36,8 @@ These are deliverables of the Command and Configuration subsystem of CCM.
 | cmdlib         | v1.0.1             | none                                      |                                                                                                             | Roland                  |
 | restcmd        | v1.0.1             | none                                      |                                                                                                             | Roland                  |
 | filecmd        | master             | ?                                         |                                                                                                             | Brett                   |
-| appfwk         | develop            | `schema/` folder re-organisation          | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
-| listrev        | develop            |                                           |                                                                                                             | Kurt                    |
+| appfwk         | develop            | `schema/` folder rationalisation          | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
+| listrev        | develop            | `schema/` folder rationalisation          |                                                                                                             | Kurt                    |
 
 ### Postponed
 | Package  | Current Branch/Tag | Expected update | Reference Documentation | Responsible |
@@ -31,7 +45,7 @@ These are deliverables of the Command and Configuration subsystem of CCM.
 | opmonlin | master             |                 |                         | Lola        |
 
 
-# Command data model
+## Command data model
 
 Release `v2.0` introduces a command data model for DAQ application commands exploiting the concept of schema.
 The moo python package provides library functions that help make the creation of schema files a little easier, and it provides the tools to generate code and configuration based on the schema.  
@@ -42,7 +56,7 @@ The associated deliverables in `v2.0` belong to two different groups:
 The distinction between the two is discussed in details in Kurt's [presentation](https://indico.fnal.gov/event/46552/contributions/202585/attachments/137406/171266/IntroToCodeGenInDAQSuite2.0_13Nov2020.pdf) at the Nov. 16 coordination meeting.
 For each group, the deliverables consist of the tools (`moo` + specific daq extensions) to apply the model to DAQ Modules and the supporting documentation.
 
-##  Schema and model creation
+###  Schema and model creation
 
 In terms of tools, `moo`  has been used or a while by now, to demonstrate schema definition and code generation. 
 On the other hand the documentation available doesn't seem to clearly explain **at the appropriate level of detail**  
@@ -78,7 +92,7 @@ Key questions:
      An up-to-date example is needed.
    - Also, the use of `moo render` in appfwk and other examples (`listrev`, `ddpdemo`) are not consistent. Which one is an up-to-date reference?
 
-## Command data object creation
+### Command data object creation
 
 \<To do \>
 
