@@ -11,25 +11,29 @@ These are deliverables of the Command and Configuration subsystem of CCM.
    - Validate application/module configuration against schema
 3. Consolidate daq package structure and cmake files.
 
-## Ingredients
+## Packages
 
-| Package        | Current Branch/Tag | Expected update        | Reference Documentation                                                                                     | Responsible             |
-| -------------- | ------------------ | ---------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------- |
-| daq-buildtools | 1.3.0              |                        | [build instructions](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/Compiling-and-running.md) | John, Alessandro        |
-| daq-cmake      | 1.0.0              | moo cmake intergration | [cmake macros](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake)                     | John, Alessandro        |
-| moo            | 0.4.1              | ?                      | [oschema functions](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)         | Brett                   |
-| ers            | v1.0.0             | none                   |                                                                                                             | Alessandro              |
-| cmdlib         | v1.0.1             | none                   |                                                                                                             | Roland                  |
-| restcmd        | v1.0.1             | none                   |                                                                                                             | Roland                  |
-| filecmd        | master             | ?                      |                                                                                                             | Brett                   |
-| appfwk         | develop            | v2.0.0                 | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
-| listrev        | develop            |                        |                                                                                                             | Kurt                    |
-| opmonlin       | master?            |                        |                                                                                                             | Lola                    |
+| Package        | Current Branch/Tag | Expected update                           | Reference Documentation                                                                                     | Responsible             |
+| -------------- | ------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------- |
+| daq-buildtools | 1.3.0              | package versions updates only (daq-cmake) | [build instructions](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/Compiling-and-running.md) | John, Alessandro        |
+| daq-cmake      | 1.0.0              | moo cmake intergration                    | [cmake macros](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/cmake/DAQ.cmake)                     | John, Alessandro        |
+| moo            | 0.4.1              |                                           | [oschema functions](https://github.com/brettviren/moo/blob/master/moo/jsonnet-code/oschema.jsonnet)         | Brett                   |
+| ers            | v1.0.0             | none                                      |                                                                                                             | Alessandro              |
+| cmdlib         | v1.0.1             | none                                      |                                                                                                             | Roland                  |
+| restcmd        | v1.0.1             | none                                      |                                                                                                             | Roland                  |
+| filecmd        | master             | ?                                         |                                                                                                             | Brett                   |
+| appfwk         | develop            | `schema/` folder re-organisation          | [cmd schema funcs](https://github.com/DUNE-DAQ/appfwk/blob/develop/schema/appfwk-cmd-make.jsonnet)          | Alessandro, Marco, Eric |
+| listrev        | develop            |                                           |                                                                                                             | Kurt                    |
+
+### Postponed
+| Package  | Current Branch/Tag | Expected update | Reference Documentation | Responsible |
+| -------- | ------------------ | --------------- | ----------------------- | ----------- |
+| opmonlin | master             |                 |                         | Lola        |
 
 
 # Command data model
 
-Release `v2.0` introduces a command data model for DAQ application commands based on the concept of schema.
+Release `v2.0` introduces a command data model for DAQ application commands exploiting the concept of schema.
 The moo python package provides library functions that help make the creation of schema files a little easier, and it provides the tools to generate code and configuration based on the schema.  
 The associated deliverables in `v2.0` belong to two different groups: 
 1. Schema definition and (C++) code generation
@@ -81,8 +85,7 @@ Key questions:
 
 ## Command facility infrastructure
 
-The goal for the command facility infrastructure in the `v2.0` context is to provide simple and yest solid mechanism
-to send commands to daq applications and modules, to support their development. The requirements of the command user interface are
+The goal for the command facility infrastructure in the `v2.0` context is to provide simple and yest solid mechanism to send commands to daq applications and modules, to support their development. The requirements of the command user interface are
 
 1. Define a command file format that describes a list of comamnd and the corresponding parameters to be sent to a daq application
 2. Support for interactive mode and automatic command injection
@@ -91,27 +94,15 @@ to send commands to daq applications and modules, to support their development. 
 
 ### `cmdlib`
 
-- Insufficient user information provided in `README.md`. Expand or add a dedicated `doc/UserGuide.md` (or similar) document.
-- Is the structure of command files for `stdinCommandFacility` available somewhere?
-- `v1.0.0` Tag is available, but the package version in CMakeLists.txt still declares version `0.0.0`
-  ```cmake
-  project(cmdlib VERSION 0.0.0)
-  ```
+- Tagged (`v1.0.1`) and ready for release
+- `docs/UserGuide.md` provides ke information on the command interface: file format, C++ interface and command facility.
 
 ### `restcmd`
 
-- Minimal "getting started" information available in `README.md`, but in need of an update. Specifically:
-  - `Building and running examples` are simplified by updating to the next version of dbt;
-  - Missing specifications of command files. Clarify whether it's the same format used by `stdinCommandFacility`
-  - `send-cmd.py` section should be proposed first. Curl remains a low-level tool for debugging (?) but is not the recommended choice of weapon;
-  - Consider renaming `send-cmd` to `send-restcmd.py` for clarity;
-  - Provide more details about the interactive mode;
-  - Remove `python` from the `send-cmd.py` call examples as not needed (redundant with shebang+executable bit).
-  - Consider creating
-- Tag still pending. Current package version `0.0.0`
-  ```cmake
-  project(restcmd VERSION 0.0.0)
-  ```
+- Tagged (`v1.0.1`) and ready for release (but...)
+- Building and running information available in `README.md`
+  - But build instructions in `README.md` still refer to `daq-buildtools` `v1.2.1`. 
+  - Also, `pistache` has been moved to the main product area and included in the set of packages included in `daq-buildtools` `v1.3.0` areas.
 
 ### `filecmd`
 
@@ -130,11 +121,12 @@ to send commands to daq applications and modules, to support their development. 
   project(restcmd VERSION 0.0.0)
   ```
 
-## Monitoring Interaface
+## Monitoring Interface
 
 - Code available at https://github.com/Lola-Stankovic/opmonlib
 - Includes file and influxdb backend. Influx's to be moved to different repo (plugin)
 - Introduce a standard DAQModule interface to automatically provide for the right context.
+- Inclusion postponed to a patch release.
 
 ## Buildtools
 
