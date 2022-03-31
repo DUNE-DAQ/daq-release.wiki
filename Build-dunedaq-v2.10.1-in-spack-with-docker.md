@@ -9,6 +9,8 @@ The docker image built with this file is: `dunedaq/c8-minimal:spack`
 ### Prepare for the installation
 
 * Start the docker container
+Firstly, create a new directory on host machine, change into the new directory, and run the following docker command:
+
 ```bash=
 docker run --rm -it --net=host -v $PWD:/cvmfs/dunedaq-development.opensciencegrid.org dunedaq/c8-minimal:spack
 ```
