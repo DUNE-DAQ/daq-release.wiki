@@ -36,7 +36,7 @@ mkdir -p tools/spack
 cd tools/spack/
 wget https://github.com/spack/spack/archive/refs/tags/v0.17.1.tar.gz
 tar xvf v0.17.1.tar.gz
-rm v0.17.1.tar.gz
+rm -f v0.17.1.tar.gz
 cd ../../
 
 # copy over the dune-externals repo
