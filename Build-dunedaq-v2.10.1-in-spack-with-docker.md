@@ -2,7 +2,7 @@
 
 System packages found in this [Dockerfile](https://github.com/DUNE-DAQ/daq-docker/blob/develop/c8-spack/Dockerfile);
 
-The docker image label built with this file is: `dunedaq/c8-minimal:spack`
+The docker image built with this file is: `dunedaq/c8-minimal:spack`
 
 ## Steps to build and install `dunedaq@dunedaq-v2.10.1`
 
@@ -22,7 +22,7 @@ cd /cvmfs/dunedaq-development.opensciencegrid.org/
 mkdir sandbox
 cd sandbox/
 
-# do not need the following if you are not on NP04.
+# Only need the following if you are on NP04.
 # export http_proxy=http://np04-web-proxy.cern.ch:3128
 # export https_proxy=http://np04-web-proxy.cern.ch:3128
 # export no_proxy=".cern.ch"
