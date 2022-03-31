@@ -66,6 +66,8 @@ spack compiler find
 # modify default compilers.yaml to 1) remove system compiler; 2) leave gcc@8.2.0 as the only compiler available
 # details can be found in the next section.
 cp /root/.spack/linux/compilers.yaml $SPACK_ROOT/etc/spack/defaults/linux; vi $SPACK_ROOT/etc/spack/defaults/linux/compilers.yaml
+# remove user's compilers.yaml to make sure gcc@8.2.0 is used.
+rm -f /root/.spack/linux/compilers.yaml
 
 # create spack env for dunedaq-v2.10.1; env name cannot contain ".", use "-" instead
 spack env create dunedaq-v2-10-1
