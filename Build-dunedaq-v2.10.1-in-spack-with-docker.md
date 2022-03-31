@@ -76,7 +76,7 @@ spack env create dunedaq-v2-10-1
 
 # Activate spack env, and add the umbrella package "dunedaq@dunedaq-v2.10.1"
 spack env activate dunedaq-v2-10-1 -p
-spack add dunedaq@dunedaq-v2.10.1
+spack add dunedaq@dunedaq-v2.10.1%gcc@8.2.0
 
 # run concretizer to ensure no conflicts between packages, do the installation.
 spack concretize
