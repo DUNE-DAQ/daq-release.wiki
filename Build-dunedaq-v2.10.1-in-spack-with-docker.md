@@ -25,9 +25,7 @@ mkdir sandbox
 cd sandbox/
 
 # Only need the following if you are on NP04.
-# export http_proxy=http://np04-web-proxy.cern.ch:3128
-# export https_proxy=http://np04-web-proxy.cern.ch:3128
-# export no_proxy=".cern.ch"
+# export http_proxy=http://np04-web-proxy.cern.ch:3128; export https_proxy=http://np04-web-proxy.cern.ch:3128; export no_proxy=".cern.ch"
 
 # Checkout daw-release repo, and generate spack repo for dunedaq-v2.10.1
 git clone https://github.com/DUNE-DAQ/daq-release -b dingpf/spack-release
