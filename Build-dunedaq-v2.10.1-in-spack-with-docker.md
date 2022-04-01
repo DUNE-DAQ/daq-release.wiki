@@ -106,12 +106,25 @@ config:
 ```yaml=
 compilers:
 - compiler:
+    spec: gcc@8.5.0
+    paths:
+      cc: /usr/bin/gcc
+      cxx: /usr/bin/g++
+      f77: /usr/bin/gfortran
+      fc: /usr/bin/gfortran
+    flags: {}
+    operating_system: centos8
+    target: x86_64
+    modules: []
+    environment: {}
+    extra_rpaths: []
+- compiler:
     spec: gcc@8.2.0
     paths:
-      cc: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/tools/spack/spack-0.17.1/opt/spack/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gcc
-      cxx: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/tools/spack/spack-0.17.1/opt/spack/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/g++
-      f77: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/tools/spack/spack-0.17.1/opt/spack/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gfortran
-      fc: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/tools/spack/spack-0.17.1/opt/spack/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gfortran
+      cc: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-installation/spack-0.17.1/opt/spack/linux-centos8-broadwell/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gcc
+      cxx: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-installation/spack-0.17.1/opt/spack/linux-centos8-broadwell/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/g++
+      f77: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-installation/spack-0.17.1/opt/spack/linux-centos8-broadwell/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gfortran
+      fc: /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-installation/spack-0.17.1/opt/spack/linux-centos8-broadwell/gcc-8.5.0/gcc-8.2.0-argfipwyx6scglauduwlu666npsmy2zu/bin/gfortran
     flags: {}
     operating_system: centos8
     target: x86_64
