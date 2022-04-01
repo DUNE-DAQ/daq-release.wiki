@@ -82,12 +82,12 @@ spack install
 
 ### Modified files
 
-* `$SPACK_ROOT/etc/spack/defaults/repos.yaml`, the file will look like:
+* `$SPACK_ROOT/etc/spack/defaults/repos.yaml`, the file will look like: (:boom: make sure `built-in` repo came at the last)
 ```yaml=
 repos:
-  - $spack/var/spack/repos/builtin
   - /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/release/dunedaq-v2.10.1
   - /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-externals
+  - $spack/var/spack/repos/builtin
 ```
 
 * `$SPACK_ROOT/etc/spack/defaults/config.yaml`, remove `${ARCHITECTURE}/` in the `config.install_tree.projections.all` field.
