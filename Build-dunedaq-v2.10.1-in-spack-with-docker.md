@@ -29,7 +29,7 @@ cd sandbox/
 
 # Checkout daw-release repo, and generate spack repo for dunedaq-v2.10.1
 git clone https://github.com/DUNE-DAQ/daq-release -b dingpf/spack-release
-python3.8 daq-release/scripts/spack/make-release-repo.py -t daq-release/spack-repos/release-repo-template -i daq-release/configs/dunedaq-v2.10.1/dunedaq-v2.10.1.yaml -u -o release
+python3.8 daq-release/scripts/spack/make-release-repo.py -t daq-release/spack-repos/release-repo-template -i daq-release/configs/dunedaq-v2.10.1/dunedaq-v2.10.1.yaml -u -o releases/dunedaq-v2.10.1
 
 # install spack v0.17.1
 mkdir -p tools/spack
@@ -50,7 +50,7 @@ spack compiler find
 
 # add two repos: dune-externals, dunedaq-v2.10.1
 spack repo add spack-externals
-spack repo add release/dunedaq-v2.10.1
+spack repo add release/dunedaq-v2.10.1/spack-repo
 # modify default repos.yaml to include two added repos.
 # details can be found in the next section.
 cat ~/.spack/repos.yaml >>$SPACK_ROOT/etc/spack/defaults/repos.yaml ; vi $SPACK_ROOT/etc/spack/defaults/repos.yaml
@@ -85,7 +85,7 @@ spack install
 * `$SPACK_ROOT/etc/spack/defaults/repos.yaml`, the file will look like: (:boom: make sure `built-in` repo came at the last)
 ```yaml=
 repos:
-  - /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/release/dunedaq-v2.10.1
+  - /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/release/dunedaq-v2.10.1/spack-repo
   - /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-externals
   - $spack/var/spack/repos/builtin
 ```
