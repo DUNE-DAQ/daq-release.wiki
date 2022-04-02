@@ -43,9 +43,12 @@ source $SPACK_RELEASE/$DAQ_RELEASE/spack-0.17.1/share/spack/setup-env.sh
 # list available spack environments
 spack env list
 
-# output:
+# sample output for a nightly release:
 #==> 1 environments
 #    N22-04-02
+# sample output for a frozen release:
+#==> 1 environments
+#    dunedaq-v2-10-1
 ```
 
 #### Activate the environment
