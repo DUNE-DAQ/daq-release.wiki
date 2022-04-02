@@ -2,6 +2,12 @@ The preparation is done on the following two servers at NP04.
 1. `np04-srv-016.cern.ch` for the deployment to cvmfs sandbox.
 2. `np04-srv-015.cern.ch` for the production deployment.
 
+It contains three elements:
+
+1. [Prepare the spack instance for `externals`](#making-the-externals-spack-instance)
+2. [Prepare the spack instance for a frozen release](#making-a-spack-instance-for-a-single-frozen-release)
+3. [Prepare the spack instance for a frozen release](#making-a-spack-instance-for-a-single-nightly-release)
+
 :bulb: Code blocks in this document without the following warnings are directly copyable and can be run in batch mode.
 
 > :red_circle: Note: code blocks below does not run in batch mode, it requires modifying a file/files interactively. :red_circle: 
