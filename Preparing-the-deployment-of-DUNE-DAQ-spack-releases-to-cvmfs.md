@@ -54,6 +54,8 @@ mkdir -p $SPACK_EXTERNALS
 ### Copy over the `externals` repo
 
 ```bash=
+export http_proxy=http://np04-web-proxy.cern.ch:3128
+export https_proxy=http://np04-web-proxy.cern.ch:3128
 cd $HOME
 export DAQ_RELEASE_DIR=$HOME/daq-release
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
