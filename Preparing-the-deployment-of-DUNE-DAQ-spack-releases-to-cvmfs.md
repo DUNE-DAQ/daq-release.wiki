@@ -452,10 +452,12 @@ export DUNEDAQ_SPACK_ENV=${DAQ_RELEASE//./-}
 spack env activate $DUNEDAQ_SPACK_ENV -p
 spack load dunedaq@${DAQ_RELEASE}
 
-python3.8 -m $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv 
+python3.8 -m venv $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv 
 source $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv/bin/activate
 
 export DAQ_RELEASE_DIR=$HOME/daq-release
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
+
+
 python3.8 -m pip install -r $DAQ_RELEASE_DIR/configs/dunedaq-develop/pyvenv_requirements.txt
 ```
