@@ -391,3 +391,71 @@ spack install
 
 If the steps above were executed successfully, assuming there is no changes to the set of external packages, you will see spack starts to install DAQ packages **ONLY** without any external dependencies at this moment. All external dependencies should have been found in the `externals` instance, and spack is smart enough to reuse them.
 
+## Prepare the prebuilt python virtual environment `dbt-pyvenv` for a release
+
+Firstly, follow the instructions to use the current cvmfs sandbox deployment in this wiki page](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs). 
+
+Please refer to:
+1. ["For a nightly release in cvmfs sandbox deployment"](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs#for-a-nightly-release-in-cvmfs-sandbox-deployment) if trying this with a nightly release;
+2. ["For a frozen release in cvmfs sandbox deployment"](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs#for-a-frozen-release-in-cvmfs-sandbox-deployment) if trying this with a frozen release.
+
+Once the umbrella package `dunedaq` for the release is loaded, you can proceed with creating a python virtual environment with the `pyvenv_requirements.txt` found in the release configuration directory in `daq-release` repo:
+1. `daq-release/configs/dunedaq-vX.X.X/pyvenv_requirements.txt` for frozen releases; 
+2. `daq-release/configs/dunedaq-develop/pyvenv_requirements.txt` for nightly releases.
+
+---
+
+#### Firstly, start up the docker container with the locally prepared cvmfs deployment. 
+
+```bash=
+# Change the following two envs to different path 
+# if you are not the owner of `/scratch/dingpf` directory. :)
+export LOCAL_CVMFS_DUNEDAQ_DEV=/scratch/dingpf/docker-scratch/cvmfs_dunedaq-dev
+export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
+
+# sync pypi-repo to local cvmfs area
+rsync -rlpt /cvmfs/dunedaq.opensciencegrid.org/pypi-repo $LOCAL_CVMFS_DUNEDAQ
+
+docker run --rm -it --net=host \
+-v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
+-v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
+dunedaq/c8-minimal:spack
+```
+
+#### Secondly, setting up some ENVs for the usage case:
+
+```bash=
+# For nightl release in sandbox
+export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-nightly
+export DAQ_RELEASE=N22-04-02
+
+# For forzen release in sandbox
+export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-releases
+export DAQ_RELEASE=dunedaq-v2.10.1
+
+# For nightl release in production
+export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/spack-nightly
+export DAQ_RELEASE=N22-04-02
+
+# For forzen release in production
+export SPACK_RELEASE=/cvmfs/dunedaq.opensciencegrid.org/spack-releases
+export DAQ_RELEASE=dunedaq-v2.10.1
+
+```
+
+#### Thirdly, run the following to create `dbt-pyvenv`
+
+```bash=
+
+source $SPACK_RELEASE/$DAQ_RELEASE/spack-0.17.1/share/spack/setup-env.sh
+export DUNEDAQ_SPACK_ENV=${DAQ_RELEASE//./-}
+spack env activate $DUNEDAQ_SPACK_ENV -p
+spack load dunedaq@${DAQ_RELEASE}
+
+python3.8 -m $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv 
+source $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv/bin/activate
+
+export DAQ_RELEASE_DIR=$HOME/daq-release
+git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
+python3.8 -m pip install -r $DAQ_RELEASE_DIR/configs/dunedaq-develop/pyvenv_requirements.txt
+```
