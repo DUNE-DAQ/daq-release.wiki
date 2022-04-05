@@ -10,7 +10,7 @@ It contains three elements:
 
 :bulb: Code blocks in this document without the following warnings are directly copyable and can be run in batch mode.
 
-> :red_circle: Note: code blocks below does not run in batch mode, it requires modifying a file/files interactively. :red_circle: 
+> :red_circle: Note: code blocks below does not run in batch mode, ... :red_circle: 
 
 
 ```bash=
