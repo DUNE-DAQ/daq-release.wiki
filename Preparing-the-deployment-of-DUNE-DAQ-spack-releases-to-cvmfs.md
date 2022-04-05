@@ -504,9 +504,11 @@ spack load dunedaq@${DAQ_RELEASE}
 python3.8 -m venv $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv 
 source $SPACK_RELEASE/$DAQ_RELEASE/dbt-pyvenv/bin/activate
 
+export http_proxy=http://np04-web-proxy.cern.ch:3128
+export https_proxy=http://np04-web-proxy.cern.ch:3128
+
 export DAQ_RELEASE_DIR=$HOME/daq-release
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
-
 
 python3.8 -m pip install -r $DAQ_RELEASE_DIR/configs/dunedaq-develop/pyvenv_requirements.txt
 
