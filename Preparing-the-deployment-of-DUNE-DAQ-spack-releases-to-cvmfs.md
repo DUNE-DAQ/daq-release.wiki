@@ -424,6 +424,7 @@ dunedaq/c8-minimal:spack
 
 #### Secondly, setting up some ENVs according to the cvmfs deployment and targeting release:
 
+🔴 Don't copy&run the whole code block, choose one of the four cases below. 🔴 
 ```bash=
 # For nightl release in sandbox
 export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-nightly
@@ -446,7 +447,6 @@ export DAQ_RELEASE=dunedaq-v2.10.1
 #### Thirdly, run the following to create `dbt-pyvenv`
 
 ```bash=
-
 source $SPACK_RELEASE/$DAQ_RELEASE/spack-0.17.1/share/spack/setup-env.sh
 export DUNEDAQ_SPACK_ENV=${DAQ_RELEASE//./-}
 spack env activate $DUNEDAQ_SPACK_ENV -p
