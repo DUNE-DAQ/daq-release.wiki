@@ -54,11 +54,11 @@ The directory tree of the deployment (taking the `sandbox` deployment as an exam
 22 directories, 16 files
 ```
 
+:red_circle: Remove the commands of setting `http(s)_proxy` from the code block if not running on NP04 nodes. :red_circle:
 
 :bulb: Code blocks in this document without the following warnings are directly copyable and can be run in batch mode.
 
 > :red_circle: Note: code blocks below does not run in batch mode, ... :red_circle: 
-
 
 #### The preparation is done inside docker containers so that we can bind mount local disk to the `cvmfs` path matching the deployment. To start the docker container, do the following (remove `--rm` option in the docker command if you want to log back into the container later).
 
