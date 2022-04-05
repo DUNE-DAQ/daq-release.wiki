@@ -452,6 +452,7 @@ Once the umbrella package `dunedaq` for the release is loaded, you can proceed w
 1. `daq-release/configs/dunedaq-vX.X.X/pyvenv_requirements.txt` for frozen releases; 
 2. `daq-release/configs/dunedaq-develop/pyvenv_requirements.txt` for nightly releases.
 
+Detailed steps with copyable commands can be found below.
 ---
 
 #### Firstly, start up the docker container with the locally prepared cvmfs deployment. 
