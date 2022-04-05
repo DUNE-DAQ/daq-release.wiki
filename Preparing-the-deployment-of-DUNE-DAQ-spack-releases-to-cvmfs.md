@@ -475,7 +475,7 @@ dunedaq/c8-minimal:spack
 
 🔴 Don't copy&run the whole code block, choose one of the four cases below. 🔴 
 ```bash=
-# For nightl release in sandbox
+# For nightly release in sandbox
 export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-nightly
 export DAQ_RELEASE=N22-04-02
 
@@ -483,7 +483,7 @@ export DAQ_RELEASE=N22-04-02
 export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/sandbox/spack-releases
 export DAQ_RELEASE=dunedaq-v2.10.1
 
-# For nightl release in production
+# For nightly release in production
 export SPACK_RELEASE=/cvmfs/dunedaq-development.opensciencegrid.org/spack-nightly
 export DAQ_RELEASE=N22-04-02
 
