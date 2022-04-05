@@ -422,7 +422,7 @@ docker run --rm -it --net=host \
 dunedaq/c8-minimal:spack
 ```
 
-#### Secondly, setting up some ENVs for the usage case:
+#### Secondly, setting up some ENVs according to the cvmfs deployment and targeting release:
 
 ```bash=
 # For nightl release in sandbox
