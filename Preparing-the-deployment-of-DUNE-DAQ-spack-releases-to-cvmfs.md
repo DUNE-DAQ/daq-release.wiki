@@ -13,6 +13,8 @@ It contains three elements:
 > :red_circle: Note: code blocks below does not run in batch mode, ... :red_circle: 
 
 
+#### The preparation is done inside docker containers so that we can bind mount local disk to the `cvmfs` path matching the deployment. To start the docker container, do the following (remove `--rm` option in the docker command if you want to log back into the container later).
+
 ```bash=
 # Change the following two envs to different path 
 # if you are not the owner of `/scratch/dingpf` directory. :)
