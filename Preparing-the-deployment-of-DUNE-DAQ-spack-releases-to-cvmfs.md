@@ -8,6 +8,53 @@ It contains three elements:
 2. [Prepare the spack instance for a frozen release](#making-a-spack-instance-for-a-single-frozen-release)
 3. [Prepare the pre-built python virtual environment for a release](#prepare-the-prebuilt-python-virtual-environment-dbt-pyvenv-for-a-release)
 
+The directory tree of the deployment (taking the `sandbox` deployment as an example) should look like:
+```bash=
+[pding@np04-srv-016 sandbox]$ tree -L 3 .
+.
+├── spack-externals
+│   ├── spack-0.17.1
+│   │   ├── bin
+│   │   ├── CHANGELOG.md
+│   │   ├── COPYRIGHT
+│   │   ├── etc
+│   │   ├── lib
+│   │   ├── LICENSE-APACHE
+│   │   ├── LICENSE-MIT
+│   │   ├── NOTICE
+│   │   ├── opt
+│   │   ├── pyproject.toml
+│   │   ├── pytest.ini
+│   │   ├── README.md
+│   │   ├── SECURITY.md
+│   │   ├── share
+│   │   └── var
+│   ├── spack-repo-externals
+│   │   ├── packages
+│   │   └── repo.yaml
+│   └── spack-repo-N22-04-01
+│       ├── N22-04-01.yaml
+│       ├── packages
+│       └── repo.yaml
+├── spack-nightly
+│   └── N22-04-02
+│       ├── dbt-build-order.cmake
+│       ├── dbt-pyvenv
+│       ├── pyvenv_requirements.txt
+│       ├── spack-0.17.1
+│       └── spack-repo
+└── spack-releases
+    └── dunedaq-v2.10.1
+        ├── dbt-build-order.cmake
+        ├── dbt-pyvenv
+        ├── pyvenv_requirements.txt
+        ├── spack-0.17.1
+        └── spack-repo
+
+22 directories, 16 files
+```
+
+
 :bulb: Code blocks in this document without the following warnings are directly copyable and can be run in batch mode.
 
 > :red_circle: Note: code blocks below does not run in batch mode, ... :red_circle: 
