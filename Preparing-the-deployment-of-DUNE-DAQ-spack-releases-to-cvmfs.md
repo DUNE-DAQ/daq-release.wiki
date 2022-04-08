@@ -96,7 +96,7 @@ mkdir -p $SPACK_EXTERNALS
 
 For production:
 ```bash=
-exprot SPACK_EXTERNALS=/cvmfs/dunedaq.opensciencegrid.org/spack-externals
+export SPACK_EXTERNALS=/cvmfs/dunedaq.opensciencegrid.org/spack-externals
 mkdir -p $SPACK_EXTERNALS
 ```
 
