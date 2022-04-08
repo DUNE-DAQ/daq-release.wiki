@@ -137,7 +137,7 @@ cd $SPACK_EXTERNALS
 export http_proxy=http://np04-web-proxy.cern.ch:3128
 export https_proxy=http://np04-web-proxy.cern.ch:3128
 wget https://github.com/spack/spack/archive/refs/tags/v0.17.1.tar.gz
-tar xf v0.17.0.tar.gz
+tar xf v0.17.1.tar.gz
 rm -f v0.17.1.tar.gz
 
 # modify the installation prefix for spack packages
