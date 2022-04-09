@@ -513,6 +513,10 @@ git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spa
 python3.8 -m pip install -r $DAQ_RELEASE_DIR/configs/dunedaq-develop/pyvenv_requirements.txt
 
 # copy over the other two files needed by the release from "daq-release/configs".
+# for frozen release
 cp $DAQ_RELEASE_DIR/configs/$DAQ_RELEASE/pyvenv_requirements.txt $SPACK_RELEASE/$DAQ_RELEASE
 cp $DAQ_RELEASE_DIR/configs/$DAQ_RELEASE/dbt-build-order.cmake $SPACK_RELEASE/$DAQ_RELEASE
+# for nightly release
+#cp $DAQ_RELEASE_DIR/configs/dunedaq-develop/pyvenv_requirements.txt $SPACK_RELEASE/$DAQ_RELEASE
+#cp $DAQ_RELEASE_DIR/configs/dunedaq-develop/dbt-build-order.cmake $SPACK_RELEASE/$DAQ_RELEASE
 ```
