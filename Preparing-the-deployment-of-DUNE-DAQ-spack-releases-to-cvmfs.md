@@ -198,7 +198,7 @@ export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
 docker run --rm -it --net=host \
 -v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
 -v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
-dunedaq/c8-minimal:spack
+dunedaq/sl7-minimal:spack
 ```
 
 The steps in this section is using `dunedaq-v2.10.1` release as an example.
@@ -324,7 +324,7 @@ export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
 docker run --rm -it --net=host \
 -v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
 -v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
-dunedaq/c8-minimal:spack
+dunedaq/sl7-minimal:spack
 ```
 
 ### Setting up the directories
@@ -468,7 +468,7 @@ rsync -rlpt /cvmfs/dunedaq.opensciencegrid.org/pypi-repo $LOCAL_CVMFS_DUNEDAQ
 docker run --rm -it --net=host \
 -v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
 -v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
-dunedaq/c8-minimal:spack
+dunedaq/sl7-minimal:spack
 ```
 
 #### Secondly, setting up some ENVs according to the cvmfs deployment and targeting release:
