@@ -60,7 +60,7 @@ The directory tree of the deployment (taking the `sandbox` deployment as an exam
 
 > :red_circle: Note: code blocks below does not run in batch mode, ... :red_circle: 
 
-#### The preparation is done inside docker containers so that we can bind mount local disk to the `cvmfs` path matching the deployment. To start the docker container, do the following (remove `--rm` option in the docker command if you want to log back into the container later).
+#### The preparation is done inside docker containers so that we can bind mount local disk to the `cvmfs` path matching the deployment. To start the docker container, do the following (remove `--rm` option in the docker command if you want to log back into the container later). Because the default `glibc` version on CS8 is not backward compatible with those on SL7, it is important to do the preparation with a SL7 container, so that the end product is compatible on both SL7 and CS8. 
 
 ```bash=
 # Change the following two envs to different path 
@@ -73,7 +73,7 @@ mkdir -p $LOCAL_CVMFS_DUNEDAQ
 docker run --rm -it --net=host \
 -v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
 -v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
-dunedaq/c8-minimal:spack
+dunedaq/sl7-minimal:spack
 ```
 
 ## Making the `externals` spack instance
