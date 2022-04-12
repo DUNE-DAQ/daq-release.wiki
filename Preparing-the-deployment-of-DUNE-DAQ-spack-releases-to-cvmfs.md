@@ -385,7 +385,7 @@ python3 scripts/spack/make-release-repo.py -u \
 -o ${SPACK_RELEASE}/${DAQ_RELEASE}
 ```
 
-### Modify spack default settings to use the `externls` upstream spack instance
+### Modify spack default settings to use the `externals` upstream spack instance
 
 :red_circle: Note: code blocks below does not run in batch mode, it requires modifying a file/files interactively. :red_circle: 
 
