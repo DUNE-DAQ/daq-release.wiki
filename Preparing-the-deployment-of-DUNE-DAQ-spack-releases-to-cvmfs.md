@@ -119,7 +119,7 @@ To avoid possible issues with repo name conflicts, use a nightly release tag for
 ```bash=
 cd $DAQ_RELEASE_DIR
 
-python3.8 scripts/spack/make-release-repo.py -u \
+python3 scripts/spack/make-release-repo.py -u \
 -i configs/dunedaq-develop/dunedaq-develop.yaml \
 -t spack-repos/release-repo-template \
 -r N22-04-01 \
@@ -240,7 +240,7 @@ export DAQ_RELEASE_DIR=$HOME/daq-release
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
 
 cd $DAQ_RELEASE_DIR
-python3.8 scripts/spack/make-release-repo.py -u \
+python3 scripts/spack/make-release-repo.py -u \
 -i configs/${DAQ_RELEASE}/${DAQ_RELEASE}.yaml \
 -t spack-repos/release-repo-template \
 -o ${SPACK_RELEASE}/${DAQ_RELEASE}
@@ -369,7 +369,7 @@ export DAQ_RELEASE_DIR=$HOME/daq-release
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
 
 cd $DAQ_RELEASE_DIR
-python3.8 scripts/spack/make-release-repo.py -u \
+python3 scripts/spack/make-release-repo.py -u \
 -i configs/dunedaq-develop/dunedaq-develop.yaml \
 -t spack-repos/release-repo-template \
 -r ${DAQ_RELEASE} \
