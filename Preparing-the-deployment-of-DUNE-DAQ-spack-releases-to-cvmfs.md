@@ -235,6 +235,11 @@ rm -f v0.17.1.tar.gz
 ### Generating spack repo for a frozen release
 
 ```bash=
+## load python3.8.3 and py-pyyaml from externals instance
+## this is needed only in the SL7 container
+source $SPACK_EXTERNALS/spack-0.17.1/share/spack/setup-env.sh
+spack load py-pyyaml@5.3.1
+
 export DAQ_RELEASE_DIR=$HOME/daq-release
 
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
@@ -364,6 +369,10 @@ rm -f v0.17.1.tar.gz
 ### Generating spack repo for a nightly release
 
 ```bash=
+## load python3.8.3 and py-pyyaml from externals instance
+source $SPACK_EXTERNALS/spack-0.17.1/share/spack/setup-env.sh
+spack load py-pyyaml@5.3.1
+
 export DAQ_RELEASE_DIR=$HOME/daq-release
 
 git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
