@@ -138,6 +138,7 @@ export http_proxy=http://np04-web-proxy.cern.ch:3128
 export https_proxy=http://np04-web-proxy.cern.ch:3128
 wget https://github.com/spack/spack/archive/refs/tags/v0.17.1.tar.gz
 tar xf v0.17.1.tar.gz
+ln -s spack-0.17.1 spack-installation
 rm -f v0.17.1.tar.gz
 
 # modify the installation prefix for spack packages
@@ -229,6 +230,7 @@ export http_proxy=http://np04-web-proxy.cern.ch:3128
 export https_proxy=http://np04-web-proxy.cern.ch:3128
 wget https://github.com/spack/spack/archive/refs/tags/v0.17.1.tar.gz
 tar xf v0.17.1.tar.gz
+ln -s spack-0.17.1 spack-installation
 rm -f v0.17.1.tar.gz
 ```
 
@@ -363,6 +365,7 @@ export http_proxy=http://np04-web-proxy.cern.ch:3128
 export https_proxy=http://np04-web-proxy.cern.ch:3128
 wget https://github.com/spack/spack/archive/refs/tags/v0.17.1.tar.gz
 tar xf v0.17.1.tar.gz
+ln -s spack-0.17.1 spack-installation
 rm -f v0.17.1.tar.gz
 ```
 
