@@ -204,6 +204,20 @@ dunedaq/sl7-minimal:spack
 
 The steps in this section is using `dunedaq-v2.10.1` release as an example.
 
+🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to ``$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
+
+```bash=
+export LOCAL_CVMFS_DUNEDAQ_DEV=/scratch/dingpf/docker-scratch/cvmfs_dunedaq-dev
+export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
+mkdir -p $LOCAL_CVMFS_DUNEDAQ/spack-releases
+
+docker run --rm -it --net=host \
+-v $LOCAL_CVMFS_DUNEDAQ/spack-releases:/cvmfs/dunedaq.opensciencegrid.org/spack-releases \
+-v /cvmfs/dunedaq.opensciencegrid.org/spack-externals:/cvmfs/dunedaq.opensciencegrid.org/spack-externals \
+-v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
+dunedaq/sl7-minimal:spack
+```
+
 ### Setting up the directories
 
 For sandbox:
@@ -330,6 +344,20 @@ export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
 
 docker run --rm -it --net=host \
 -v $LOCAL_CVMFS_DUNEDAQ:/cvmfs/dunedaq.opensciencegrid.org \
+-v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
+dunedaq/sl7-minimal:spack
+```
+
+🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to ``$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
+
+```bash=
+export LOCAL_CVMFS_DUNEDAQ_DEV=/scratch/dingpf/docker-scratch/cvmfs_dunedaq-dev
+export LOCAL_CVMFS_DUNEDAQ=/scratch/dingpf/docker-scratch/cvmfs_dunedaq
+mkdir -p $LOCAL_CVMFS_DUNEDAQ/spack-releases
+
+docker run --rm -it --net=host \
+-v $LOCAL_CVMFS_DUNEDAQ/spack-releases:/cvmfs/dunedaq.opensciencegrid.org/spack-releases \
+-v /cvmfs/dunedaq.opensciencegrid.org/spack-externals:/cvmfs/dunedaq.opensciencegrid.org/spack-externals \
 -v $LOCAL_CVMFS_DUNEDAQ_DEV:/cvmfs/dunedaq-development.opensciencegrid.org \
 dunedaq/sl7-minimal:spack
 ```
