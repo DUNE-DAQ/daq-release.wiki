@@ -461,7 +461,7 @@ Once the umbrella package `dunedaq` for the release is loaded, you can proceed w
 2. `daq-release/configs/dunedaq-develop/pyvenv_requirements.txt` for nightly releases.
 
 
-❤️ **You can also refer to the detailed steps in the sections below. ** ❤️ 
+❤️ **You can also refer to the detailed steps in the sections below.** ❤️ 
 
 #### Firstly, start up the docker container with the locally prepared cvmfs deployment. 
 
