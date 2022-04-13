@@ -454,17 +454,14 @@ If the steps above were executed successfully, assuming there is no changes to t
 
 ## Prepare the prebuilt python virtual environment `dbt-pyvenv` for a release
 
-Firstly, follow the instructions to use the current cvmfs sandbox deployment in this wiki page](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs). 
-
-Please refer to:
-1. ["For a nightly release in cvmfs sandbox deployment"](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs#for-a-nightly-release-in-cvmfs-sandbox-deployment) if trying this with a nightly release;
-2. ["For a frozen release in cvmfs sandbox deployment"](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs#for-a-frozen-release-in-cvmfs-sandbox-deployment) if trying this with a frozen release.
+In summary, you can follow the instructions to use the current cvmfs production deployment in this wiki page](https://github.com/DUNE-DAQ/daq-release/wiki/Instructions-to-use-the-spack-releases-deployed-in-cvmfs) and then create the `dbt-pyvenv` in the release directory.
 
 Once the umbrella package `dunedaq` for the release is loaded, you can proceed with creating a python virtual environment with the `pyvenv_requirements.txt` found in the release configuration directory in `daq-release` repo:
 1. `daq-release/configs/dunedaq-vX.X.X/pyvenv_requirements.txt` for frozen releases; 
 2. `daq-release/configs/dunedaq-develop/pyvenv_requirements.txt` for nightly releases.
 
-💡 **Detailed steps with copyable commands can be found below.**
+
+❤️ **You can also refer to the detailed steps in the sections below. ** ❤️ 
 
 #### Firstly, start up the docker container with the locally prepared cvmfs deployment. 
 
