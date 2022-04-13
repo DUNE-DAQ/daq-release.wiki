@@ -204,7 +204,7 @@ dunedaq/sl7-minimal:spack
 
 The steps in this section is using `dunedaq-v2.10.1` release as an example.
 
-🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to ``$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
+🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to `$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
 
 ```bash=
 export LOCAL_CVMFS_DUNEDAQ_DEV=/scratch/dingpf/docker-scratch/cvmfs_dunedaq-dev
@@ -348,7 +348,7 @@ docker run --rm -it --net=host \
 dunedaq/sl7-minimal:spack
 ```
 
-🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to ``$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
+🔴 If you are preparing the deployment on a different node, firstly copy over the `spack-externals` directory prepared from the previous step to `$LOCAL_CVMFS_DUNEDAQ/spack-externals`. Alternatively, you can start the container with the following:🔴 
 
 ```bash=
 export LOCAL_CVMFS_DUNEDAQ_DEV=/scratch/dingpf/docker-scratch/cvmfs_dunedaq-dev
