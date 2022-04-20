@@ -107,7 +107,7 @@ export http_proxy=http://np04-web-proxy.cern.ch:3128
 export https_proxy=http://np04-web-proxy.cern.ch:3128
 cd $HOME
 export DAQ_RELEASE_DIR=$HOME/daq-release
-git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
+git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR
 cp -pr $DAQ_RELEASE_DIR/spack-repos/externals $SPACK_EXTERNALS
 mv $SPACK_EXTERNALS/externals $SPACK_EXTERNALS/spack-repo-externals
 ```
@@ -258,7 +258,7 @@ spack load py-pyyaml@5.3.1
 
 export DAQ_RELEASE_DIR=$HOME/daq-release
 
-git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR -b dingpf/spack-release
+git clone https://github.com/DUNE-DAQ/daq-release $DAQ_RELEASE_DIR
 
 cd $DAQ_RELEASE_DIR
 python3 scripts/spack/make-release-repo.py -u \
