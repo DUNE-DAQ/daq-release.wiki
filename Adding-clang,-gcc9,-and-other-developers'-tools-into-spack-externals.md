@@ -21,6 +21,6 @@ export https_proxy=http://np04-web-proxy.cern.ch:3128
 export SPACK_EXTERNALS=/cvmfs/dunedaq.opensciencegrid.org/spack-externals
 cd $SPACK_EXTERNALS
 source spack-0.17.1/share/spack/setup-env.sh
-spack install --reuse llvm
-spack install --reuse cppcheck
+spack install --reuse llvm%gcc@8.2.0
+spack install --reuse cppcheck%gcc@8.2.0
 ```
