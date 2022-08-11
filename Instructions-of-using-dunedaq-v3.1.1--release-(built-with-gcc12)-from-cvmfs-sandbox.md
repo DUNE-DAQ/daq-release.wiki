@@ -7,5 +7,6 @@ export SPACK_RELEASE=dunedaq-v3.1.1
 # Note that the usual way of setting up daq-buildtools does not work here.
 source /cvmfs/dunedaq.opensciencegrid.org/tools/dbt/latest/env.sh
 
+# Note that you will have to use `-c` to clone the python virtual environment for now, installing it from scratch does not work yet.
 dbt-create -r $SPACK_RELEASES_DIR -c $SPACK_RELEASE <path_to_workarea>
 ```
