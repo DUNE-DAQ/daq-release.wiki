@@ -57,8 +57,9 @@ In summary, the build script does the following things in order:
 
 Here is the content of the script with in-line comments.
 
-:red_circle: Note 1: `llvm` is not needed for building the external software stack for the running environment. :red_circle:
-:red_circle: Note 2: `qt` is not needed if not intending to build/run `dbe` GUI. :red_circle:
+:red_circle: Note 1: `llvm` is not needed for building the external software stack for the running environment.
+
+:red_circle: Note 2: `qt` is not needed if not intending to build/run `dbe` GUI.
 
 
 ```bash
