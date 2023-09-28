@@ -137,4 +137,9 @@ spack install --reuse qt@5.15.9%gcc@${GCC_VERSION} arch=${ARCH}
 
 ## Step 7 -- remove DAQ packages and umbrella packages
 
-spack uninstall --dependents daq-cmake externals devtools systems```
+spack uninstall --dependents daq-cmake externals devtools systems
+```
+
+Note: 
+:red_circle: Note: `llvm` is not needed for building the external software stack for the running environment. :red_circle:
+
