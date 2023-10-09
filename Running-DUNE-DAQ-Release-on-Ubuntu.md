@@ -113,6 +113,10 @@ do
 done
 ```
 
+## Additional Changes Required For Building DAQ Packages
+
+If you create a work area by following the `daq-buildtools` documentation, and want to build a DAQ package, there is one more change needed in the `<workarea>/sourecode/CMakeLists.txt`. You will need to tell `cmake` to search targets files under `lib64` subdirectories. You can apply the change via `sed -i '7 i set_property(GLOBAL PROPERTY FIND_LIBRARY_USE_LIB64_PATHS TRUE)' sourcecode/CMakeLists.txt`.
+
 ## Summary
 
 You're ready to build and run the DAQ release on Ubuntu as you would on RHEL-derived systems. If using multiple nodes, check firewall and SELinux settings. For questions or issues, consult the Integration/Facility Working Group, Software Coordinators, or the `#np04-sysadmin` and `daq-sw-librarians` Slack channels. Keep in mind that Ubuntu is not officially supported, and these instructions may not be updated in the future.
