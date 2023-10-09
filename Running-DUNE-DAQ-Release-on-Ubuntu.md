@@ -115,7 +115,11 @@ done
 
 ## Additional Changes Required For Building DAQ Packages
 
-If you create a work area by following the `daq-buildtools` documentation, and want to build a DAQ package, there is one more change needed in the `<workarea>/sourecode/CMakeLists.txt`. You will need to tell `cmake` to search targets files under `lib64` subdirectories. You can apply the change via `sed -i '7 i set_property(GLOBAL PROPERTY FIND_LIBRARY_USE_LIB64_PATHS TRUE)' sourcecode/CMakeLists.txt`.
+If you create a work area by following the `daq-buildtools` documentation, and want to build a DAQ package, there is one more change needed in the `<workarea>/sourecode/CMakeLists.txt`. You will need to tell `cmake` to search targets files under `lib64` subdirectories. You can apply the change via
+
+```
+sed -i '7 i set_property(GLOBAL PROPERTY FIND_LIBRARY_USE_LIB64_PATHS TRUE)' sourcecode/CMakeLists.txt
+```
 
 ## Summary
 
