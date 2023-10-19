@@ -42,7 +42,10 @@ spack install --reuse highfive@2.7.1%gcc@12.1.0+mpi arch=linux-almalinux9-x86_64
 ## Load the locally installed HighFive
 spack load highfive+mpi
 
-## Reload the python virtual environment, "spack load" sometimes modify PYTHONPATH, and subsequently the check of python venv in `dbt-build` may fail. Reloading the environment before running `dbt-build` avoids this potential issue.
+## Reload the python virtual environment, 
+##    "spack load" sometimes modify PYTHONPATH, and subsequently the check of python venv 
+##    in `dbt-build` may fail. Reloading the environment before running `dbt-build` avoids 
+##    this potential issue.
 deactivate
 source .venv/bin/activate
 
