@@ -8,7 +8,7 @@
 |cli11           | 2.3.2          | "                  |"
 |cmake           | 3.26.3         | "                  |3.27.9
 |cppzmq          | 4.8.1          | 4.10.0             |"
-|cyrus-sasl      | 2.1.27         | X                  |2.1.28
+|cyrus-sasl      | 2.1.27         | X                  |X
 |dpdk            | 22.11          | "                  |23.03
 |felix-software  | dunedaq-v4.2.0 | "                  |"
 |fmt             | 8.1.1          | 10.2.1             |"
