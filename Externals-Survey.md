@@ -27,7 +27,7 @@
 |openssh         | 8.7p1          | 9.7p1              |"
 |openssl         | 1.1.1t         | 1.1.1t             |3.3.0
 |pistache        | dunedaq-v2.8.0 | "                  |"
-|pkgconf         | 2.2.0          | "                  |2.2.0
+|pkgconf         | 2.2.0          | "                  |"
 |protobuf        | 4.24.4         | "                  |"
 |pugixml         | 1.12.1         | "                  |1.13
 |py-moo          | 0.6.7          | "                  |"
