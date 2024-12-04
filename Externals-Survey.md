@@ -39,3 +39,36 @@ Spack Packages:
 |trace           | 3.17.14        | "                  |"                    |     |
 |uhal            | 2.8.1          | "                  |"                    |"     |
  
+
+Python packages
+
+| |current | 
+|--|----------|
+|click     |8.1.7 |
+|click-didyoumean | 0.3.0 |
+|click-shell | 2.1 |
+|colorama | 0.4.4 |
+|deepdiff | 6.3.1 |
+|Flask | 2.1.1 |
+|Flask-Cors| 3.0.10 |
+|Flask-Caching| X |
+|Flask-HTTPAuth| 4.6.0 |
+|Flask-RESTful| 0.3.9 |
+|Flask-SQLAlchemy| X |
+|graphviz| 0.16 |
+|h5py| 3.7.0 |
+|httpx| 0.23.3 |
+|kubernetes| 23.6.0 |
+|matplotlib| X |
+|numpy| 1.24.0 |
+|pandas| X |
+|pexpect| 4.8.0 |
+|psutil| 5.9.0 |
+|py| 1.10.0 |
+|pytest| 8.3.3 |
+|python-ipmi| 0.5.1 |
+|rsa| 4.8 |
+|sh| 1.14.1 |
+|textual| 0.83.0 |
+|transitions| 0.8.10 |
+
