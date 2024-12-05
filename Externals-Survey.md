@@ -2,6 +2,11 @@
 
 Spack Packages:
 
+* `Current`: what's in ext-v2.1, i.e. the externals used by our current nightlies
+* `NFDT_DEV_241129_A9`: what's in the still-in-development ext-v2.2 and used by that particular test nightly
+* `Preferred (no checksum)`: the version labeled as "Preferred" in the latest `package.py`
+* `Latest from checksum`: latest version if you run `spack checksum <package>`
+
 |                | Current        | NFDT_DEV_241129_A9 |Preferred (no checksum)  | Latest from checksum |
 |----------------|----------------|--------------------|---------------------|---------------------|
 |abseil-cpp      | 20240116.2     | "                  | "                   |20240722.0 |
@@ -10,7 +15,7 @@ Spack Packages:
 |cli11           | 2.3.2          | "                  |"                    |2.4.2     |
 |cmake           | 3.26.3         | "                  |3.27.9               |3.31.1    |    
 |cppzmq          | 4.8.1          | 4.10.0             |"                    |"           |
-|cyrus-sasl      | 2.1.27         | X                  |X                    |             |
+|cyrus-sasl      | 2.1.27         | X                  |X                    |  X           |
 |dpdk            | 22.11          | "                  |23.03                |"             |
 |felix-software  | dunedaq-v4.2.0 | "                  |"                    |"              |
 |fmt             | 8.1.1          | 10.2.1             |"                    |11.0.2         |
@@ -20,7 +25,7 @@ Spack Packages:
 |grpc            | 1.65.1         | "                  |"                    |             |
 |highfive        | 2.7.1          | "                  |2.9.0                |3.0.0-beta1   |
 |intel-tbb       | 2020.3         | "                  |2021.9.0             |2022.0.0     |
-|krb5            | 1.19.2         | 1.20.1*            |"                    |      |
+|krb5            | 1.19.2         | X                  |X                    |  X    |
 |librdkafka      | 1.7.0          | "                  |2.2.0                |2.6.1  |
 |msgpack-c       | 3.3.0          | "                  |"                    |7.0.0   |
 |ninja           | 1.10.0         | "                  |1.11.1               |        |
@@ -28,7 +33,7 @@ Spack Packages:
 |numactl         | 2.0.14         | "                  |"                    |   |
 |openssh         | 8.7p1          | 9.7p1              |"                    |    |
 |openssl         | 1.1.1t         | 1.1.1t             |3.3.0                |     |
-|pistache        | dunedaq-v2.8.0 | "                  |"                    |X     |
+|pistache        | dunedaq-v2.8.0 | "                  |"                    |"     |
 |pkgconf         | 2.2.0          | "                  |"                    |       |
 |protobuf        | 4.24.4         | "                  |"                    |29.0    |
 |pugixml         | 1.12.1         | "                  |1.13                 |        |
