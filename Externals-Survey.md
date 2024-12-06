@@ -82,107 +82,115 @@
 
 Notes on the `package.py`'s which have been vendored into daq-release over the years. Looking at the head of `develop` of daq-release, `d55d8cf3af4`, in `spack-repos/externals/packages`:
 
-**catch2**: 
+_**catch2**_: 
 
-Vendoring occured in commit cf73df3e2 from July 3 this year, and appears related to the update to Spack 0.22.0. 
+Vendoring occured in commit `cf73df3e2` from July 3 this year, and appears related to the update to Spack 0.22.0. 
 It's unclear why this bump required vendoring. 
 catch2 doesn't depend on anything. 
 
 cetlib-except depends on catch2@2.13.10
+
 cetlib depends on catch2
+
 hep-concurrency depends on catch2
+
 cetmodules depends on catch2@2.13.10 (build-only)
 
-**cetlib**, **cetlib-except**, **cetmodules**:
+_**cetlib**_, _**cetlib-except**_, _**cetmodules**_:
 
 Vendored because we have no choice
+
 Only fixed dependency is, as described above, catch2@2.13.10
 
-**cmake**:
-vendored so `cmake-findprotobuf.patch` can be applied to CMake versions 3.23.1 and up
+_**cmake**_:
+
+Vendored so `cmake-findprotobuf.patch` can be applied to CMake versions 3.23.1 and up
+
 Having said that, there's considerable difference beyond that between what's in daq-release and what's in builtin
 
-**cpr**:
-can be dropped, no longer need in DUNE DAQ
+_**cpr**_:
+Can be dropped, no longer need in DUNE DAQ
 
-**cyrus-sasl**:
-can be dropped, apparently superfluous dependency
+_**cyrus-sasl**_:
+Can be dropped, apparently superfluous dependency
 
-**dpdk**:
-the vendored package.py literally dates from 2021
+_**dpdk**_:
+The vendored package.py literally dates from 2021
+
 A commit from May 11, 2022: "JCF: Issue #163: add support for a Spack installation of dpdk"
-Probably can be dropped
 
-**felix-software**:
-obviously has to be vendored. Need to modify so it works with gcc 13.2
+Can this be dropped? Need to keep in mind things like commit `8eb8dd7d` from earlier this year, where I deal with a libarchive dependency.
 
-**fftw**:
-drop, was only used by dqm
+_**felix-software**_:
+Obviously has to be vendored. Need to modify so it works with gcc 13.2
 
-**folly**:
-needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. And furthermore, the December 2021 doesn't build under gcc 13.1.0. 
+_**fftw**_:
+Drop, was only used by dqm
 
-**grpc**:
-has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
+_**folly**_:
+Needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. And furthermore, the December 2021 doesn't build under gcc 13.1.0. 
 
-**hep-concurrency**:
-not even used. cetlib used to depend on this. Or, it depends on it, but only if there's a `~lite` build. Are we ever going to have that?
+_**grpc**_:
+Has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
 
-**highfive**:
+_**hep-concurrency**_:
+Not even used. cetlib used to depend on this. Or, it depends on it, but only if there's a `~lite` build. Are we ever going to have that?
+
+_**highfive**_:
 builtin goes to 2.9.0 while vendored goes to 2.7.1. OTOH, Pengfei added a patch. Edit this to include the later versions. 
 
-**lcov**:
+_**lcov**_:
 needed for my work
 
-**librdkafka**:
+_**librdkafka**_:
 vendored in March 2022 for unknown reasons (the classic `merge proto-spack` commit); openssl dependency added a year later (commit info is `add dependency of openssl`). builtin doesn't have openssl dependency but does go up to 2.2.0, vendored only goes to 1.7.0 .
 
-**libtorrent**:
+_**libtorrent**_:
 vendored goes to 2.0.9; builtin to 0.13.8
 
-**libzmq**:
+_**libzmq**_:
 vendored goes to 4.3.4, builtin to 4.3.5. Added entirely in one commit back in August 2022. Builtin has a patch `Fix static assertion failure with gcc-13`, not in vendored. Candidate for removal?
 
-**msgpack-c**:
+_**msgpack-c**_:
 vendored goes to 3.3.0, builtin to 3.1.1. Obvious keep, the only question is what further versions `spack checksum` would give us
 
-**openssh**:
+_**openssh**_:
 For externals v2.2 this will only be a dependency of a dependency of `git`, a dependency of `go` which is a _build-only_ dependency of rclone. But its history (on Slack, etc.) needs revisiting. Chesterton's Fence. 
 
-**openssl**:
+_**openssl**_:
 You vendored this in the switch to spack-0.22.0 back in the summer but it's unclear why. 
 
-**perl-timedate**:
+_**perl-timedate**_:
 needed for my lcov work
 
-**pistache**:
+_**pistache**_:
 not a built in, obviously needs to be vendored. Current version used doesn't build in gcc 13.2.0, however, because of missing headers (`<cstdint>`, IIRC)
 
-**protobuf**:
-Builtin latest is 4.24.4, vendored latest is 3.25.3. Also some bespoke abseil-cpp version logic. 
+_**protobuf**_:
+Vendored latest is 4.24.4, builtin latest is 3.25.3. Also some bespoke abseil-cpp version logic. 
 
-**pugixml**:
+_**pugixml**_:
 Added by Pengfei in 2022; it may not have existed in builtin. It does now, though note that builtin has 1.3, 1.11.4 and vendored has 1.12.1, 1.12, 1.11.4. Whether or not to remove it from being vendored depends on whether `spack spec` picks out 1.3 or not. 
 
-**py-anyconfig**:
+_**py-anyconfig**_:
 Added by Pengfei in the original March 2022 commit; doesn't exist in builtin
 
-**py-jsonnet**:
+_**py-jsonnet**_:
 Added by Pengfei in the original March 2022 commit; doesn't exist in builtin
 
-**py-fastjsonschema**:
+_**py-fastjsonschema**_:
 Added by Pengfei in the original March 2022 commit; exists in builtin
 
-**py-sphinxcontrib-moderncmakedomain**:
+_**py-sphinxcontrib-moderncmakedomain**_:
 Added by Pengfei in the original March 2022 commit; exists in builtin
 
-**rclone**:
+_**rclone**_:
 The vendoring of this package appears to be related to the set of `rcloneConfig.cmake`-and-related files created for it. Pengfei, September 2023. 
 
-**trace**:
+_**trace**_:
 Obviously needed
 
-**uhal**:
+_**uhal**_:
 Not in builtin, obviously needed. Untouched since September 2022. 
 
 
