@@ -120,7 +120,7 @@ obviously has to be vendored. Need to modify so it works with gcc 13.2
 drop, was only used by dqm
 
 **folly**:
-needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. 
+needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. And furthermore, the December 2021 doesn't build under gcc 13.1.0. 
 
 **grpc**:
 has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
@@ -143,6 +143,25 @@ vendored goes to 2.0.9; builtin to 0.13.8
 **libzmq**:
 vendored goes to 4.3.4, builtin to 4.3.5. Added entirely in one commit back in August 2022. Builtin has a patch `Fix static assertion failure with gcc-13`, not in vendored. Candidate for removal?
 
+**msgpack-c**:
+vendored goes to 3.3.0, builtin to 3.1.1. Obvious keep, the only question is what further versions `spack checksum` would give us
 
+**openssh**:
+For externals v2.2 this will only be a dependency of a dependency of `git`, a dependency of `go` which is a _build-only_ dependency of rclone. But its history (on Slack, etc.) needs revisiting. Chesterton's Fence. 
+
+**openssl**:
+You vendored this in the switch to spack-0.22.0 back in the summer but it's unclear why. 
+
+**perl-timedate**:
+needed for my lcov work
+
+**pistache**:
+not a built in, obviously needs to be vendored. Current version used doesn't build in gcc 13.2.0, however, because of missing headers (`<cstdint>`, IIRC)
+
+**protobuf**:
+Builtin latest is 4.24.4, vendored latest is 3.25.3. Also some bespoke abseil-cpp version logic. 
+
+**pugixml**:
+Added by Pengfei in 2022; it may not have existed in builtin. It does now, though note that builtin has 1.3, 1.11.4 and vendored has 1.12.1, 1.12, 1.11.4. Whether or not to remove it from being vendored depends on whether `spack spec` picks out 1.3 or not. 
 
  
