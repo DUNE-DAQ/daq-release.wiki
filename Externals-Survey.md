@@ -78,3 +78,49 @@ Python packages
 |textual| 0.83.0 | 0.87.1 | 0.88.1 |
 |transitions| 0.8.10 | 0.9.2 | " |
 
+Notes on the `package.py`'s which have been vendored into daq-release over the years. Pros and cons. Looking at the head of develop of daq-release, d55d8cf3af4, in 'spack-repos/externals/packages':
+
+catch2: 
+
+Vendoring occured in commit cf73df3e2 from July 3 this year, and appears related to the update to Spack 0.22.0. 
+It's unclear why this bump required vendoring. 
+catch2 doesn't depend on anything. 
+
+cetlib-except depends on catch2@2.13.10
+cetlib depends on catch2
+hep-concurrency depends on catch2
+cetmodules depends on catch2@2.13.10 (build-only)
+
+cetlib, cetlib-except, cetmodules:
+
+Vendored because we have no choice
+Only fixed dependency is, as described above, catch2@2.13.10
+
+cmake:
+vendored so `cmake-findprotobuf.patch` can be applied to CMake versions 3.23.1 and up
+Having said that, there's considerable difference beyond that between what's in daq-release and what's in builtin
+
+cpr:
+can be dropped
+
+cyrus-sasl:
+can be dropped
+
+dpdk:
+the vendored package.py literally dates from 2021
+A commit from May 11, 2022: "JCF: Issue #163: add support for a Spack installation of dpdk"
+Probably can be dropped
+
+felix-software:
+obviously has to be vendored. Need to modify so it works with gcc 13.2
+
+fftw:
+drop
+
+folly:
+needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. 
+
+grpc:
+has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
+
+ 
