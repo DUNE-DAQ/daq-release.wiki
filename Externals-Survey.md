@@ -80,7 +80,7 @@
 
 # Notes on vendored `package.py`s
 
-Notes on the `package.py`'s which have been vendored into daq-release over the years. Pros and cons. Looking at the head of develop of daq-release, d55d8cf3af4, in 'spack-repos/externals/packages':
+Notes on the `package.py`'s which have been vendored into daq-release over the years. Looking at the head of `develop` of daq-release, `d55d8cf3af4`, in `spack-repos/externals/packages`:
 
 **catch2**: 
 
@@ -164,4 +164,28 @@ Builtin latest is 4.24.4, vendored latest is 3.25.3. Also some bespoke abseil-cp
 **pugixml**:
 Added by Pengfei in 2022; it may not have existed in builtin. It does now, though note that builtin has 1.3, 1.11.4 and vendored has 1.12.1, 1.12, 1.11.4. Whether or not to remove it from being vendored depends on whether `spack spec` picks out 1.3 or not. 
 
- 
+**py-anyconfig**:
+Added by Pengfei in the original March 2022 commit; doesn't exist in builtin
+
+**py-jsonnet**:
+Added by Pengfei in the original March 2022 commit; doesn't exist in builtin
+
+**py-fastjsonschema**:
+Added by Pengfei in the original March 2022 commit; exists in builtin
+
+**py-sphinxcontrib-moderncmakedomain**:
+Added by Pengfei in the original March 2022 commit; exists in builtin
+
+**rclone**:
+The vendoring of this package appears to be related to the set of `rcloneConfig.cmake`-and-related files created for it. Pengfei, September 2023. 
+
+**trace**:
+Obviously needed
+
+**uhal**:
+Not in builtin, obviously needed. Untouched since September 2022. 
+
+
+
+
+
