@@ -1,6 +1,6 @@
 **JCF, Dec-2-2024**
 
-Spack Packages:
+# Spack Packages
 
 * `Current`: what's in ext-v2.1, i.e. the externals used by our current nightlies
 * `NFDT_DEV_241129_A9`: what's in the still-in-development ext-v2.2 and used by that particular test nightly
@@ -45,7 +45,7 @@ Spack Packages:
 |uhal            | 2.8.1          | "                  |"                    |"     |
  
 
-Python packages
+# Python packages
 
 | |current | NFDT_DEV_241129_A9 | Latest |
 |--|----------|-----|-----|
@@ -77,6 +77,8 @@ Python packages
 |sh| 1.14.1 | 2.1.0 | " |
 |textual| 0.83.0 | 0.87.1 | 0.88.1 |
 |transitions| 0.8.10 | 0.9.2 | " |
+
+# Notes on vendored `package.py`s
 
 Notes on the `package.py`'s which have been vendored into daq-release over the years. Pros and cons. Looking at the head of develop of daq-release, d55d8cf3af4, in 'spack-repos/externals/packages':
 
@@ -122,5 +124,25 @@ needs to remain vendored since incredibly, May 2021 is the latest version in bui
 
 grpc:
 has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
+
+hep-concurrency:
+not even used. cetlib used to depend on this. Or, it depends on it, but only if there's a `~lite` build. Are we ever going to have that?
+
+highfive:
+builtin goes to 2.9.0 while vendored goes to 2.7.1. OTOH, Pengfei added a patch. Edit this to include the later versions. 
+
+lcov:
+needed for my work
+
+librdkafka:
+vendored in March 2022 for unknown reasons (the classic `merge proto-spack` commit); openssl dependency added a year later (commit info is `add dependency of openssl`). builtin doesn't have openssl dependency but does go up to 2.2.0, vendored only goes to 1.7.0 .
+
+libtorrent:
+vendored goes to 2.0.9; builtin to 0.13.8
+
+libzmq:
+vendored goes to 4.3.4, builtin to 4.3.5. Added entirely in one commit back in August 2022. Builtin has a patch `Fix static assertion failure with gcc-13`, not in vendored. Candidate for removal?
+
+
 
  
