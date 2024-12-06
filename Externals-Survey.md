@@ -82,7 +82,7 @@
 
 Notes on the `package.py`'s which have been vendored into daq-release over the years. Pros and cons. Looking at the head of develop of daq-release, d55d8cf3af4, in 'spack-repos/externals/packages':
 
-catch2: 
+**catch2**: 
 
 Vendoring occured in commit cf73df3e2 from July 3 this year, and appears related to the update to Spack 0.22.0. 
 It's unclear why this bump required vendoring. 
@@ -93,54 +93,54 @@ cetlib depends on catch2
 hep-concurrency depends on catch2
 cetmodules depends on catch2@2.13.10 (build-only)
 
-cetlib, cetlib-except, cetmodules:
+**cetlib**, **cetlib-except**, **cetmodules**:
 
 Vendored because we have no choice
 Only fixed dependency is, as described above, catch2@2.13.10
 
-cmake:
+**cmake**:
 vendored so `cmake-findprotobuf.patch` can be applied to CMake versions 3.23.1 and up
 Having said that, there's considerable difference beyond that between what's in daq-release and what's in builtin
 
-cpr:
-can be dropped
+**cpr**:
+can be dropped, no longer need in DUNE DAQ
 
-cyrus-sasl:
-can be dropped
+**cyrus-sasl**:
+can be dropped, apparently superfluous dependency
 
-dpdk:
+**dpdk**:
 the vendored package.py literally dates from 2021
 A commit from May 11, 2022: "JCF: Issue #163: add support for a Spack installation of dpdk"
 Probably can be dropped
 
-felix-software:
+**felix-software**:
 obviously has to be vendored. Need to modify so it works with gcc 13.2
 
-fftw:
-drop
+**fftw**:
+drop, was only used by dqm
 
-folly:
+**folly**:
 needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. 
 
-grpc:
+**grpc**:
 has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
 
-hep-concurrency:
+**hep-concurrency**:
 not even used. cetlib used to depend on this. Or, it depends on it, but only if there's a `~lite` build. Are we ever going to have that?
 
-highfive:
+**highfive**:
 builtin goes to 2.9.0 while vendored goes to 2.7.1. OTOH, Pengfei added a patch. Edit this to include the later versions. 
 
-lcov:
+**lcov**:
 needed for my work
 
-librdkafka:
+**librdkafka**:
 vendored in March 2022 for unknown reasons (the classic `merge proto-spack` commit); openssl dependency added a year later (commit info is `add dependency of openssl`). builtin doesn't have openssl dependency but does go up to 2.2.0, vendored only goes to 1.7.0 .
 
-libtorrent:
+**libtorrent**:
 vendored goes to 2.0.9; builtin to 0.13.8
 
-libzmq:
+**libzmq**:
 vendored goes to 4.3.4, builtin to 4.3.5. Added entirely in one commit back in August 2022. Builtin has a patch `Fix static assertion failure with gcc-13`, not in vendored. Candidate for removal?
 
 
