@@ -179,10 +179,10 @@ _**py-jsonnet**_:
 Added by Pengfei in the original March 2022 commit; doesn't exist in builtin
 
 _**py-fastjsonschema**_:
-Added by Pengfei in the original March 2022 commit; exists in builtin
+Added by Pengfei in the original March 2022 commit; identical in builtin
 
 _**py-sphinxcontrib-moderncmakedomain**_:
-Added by Pengfei in the original March 2022 commit; exists in builtin
+Added by Pengfei in the original March 2022 commit; identical in builtin
 
 _**rclone**_:
 The vendoring of this package appears to be related to the set of `rcloneConfig.cmake`-and-related files created for it. Pengfei, September 2023. 
