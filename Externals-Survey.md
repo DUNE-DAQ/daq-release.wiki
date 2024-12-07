@@ -137,7 +137,7 @@ _**hep-concurrency**_:
 Not even used. cetlib used to depend on this. Or, it depends on it, but only if there's a `~lite` build. Are we ever going to have that?
 
 _**highfive**_:
-builtin goes to 2.9.0 while vendored goes to 2.7.1. OTOH, Pengfei added a patch. Edit this to include the later versions. 
+builtin goes to 2.9.0 while vendored goes to 2.7.1. OTOH, Pengfei added a patch. Also note you needed to add `+threadsafe` to `hdf5` dependency. Edit this to include the later versions. 
 
 _**lcov**_:
 needed for my work
