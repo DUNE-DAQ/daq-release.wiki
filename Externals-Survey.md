@@ -130,6 +130,8 @@ Drop, was only used by dqm
 _**folly**_:
 Needs to remain vendored since incredibly, May 2021 is the latest version in builtin. Chesteron's fence? I was able to at least get it to December 2021. And furthermore, the December 2021 doesn't build under gcc 13.1.0. 
 
+More details: whereas its dependency, glog, goes up to 0.7.0, it can only build against 0.6.0 and no later because of a complaint about how it includes headers. The December 2024 version also depends on `fast-float`, which isn't builtin in Spack, so I've vendored this as well. 
+
 _**grpc**_:
 Has to be vendored, builtin only goes up to 1.55.0 and default built is C++11
 
