@@ -44,8 +44,6 @@
 |trace           | 3.17.14        | "                  |"   | "                 |     |
 |uhal            | 2.8.1          | "                  |"   | "                 |"     |
  
-\* Note that Python 3.11.7 was tried for NFDT_DEV_241214_A9, and drunc didn't work with it
-
 # Python packages
 
 | |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | Latest |
@@ -198,9 +196,74 @@ Not in builtin, obviously needed. Untouched since September 2022.
 
 # Notes on specific nightlies
 
+## NFDT_DEV_241129_A9
+
+The `minimal_system_quick_test.py` works. However, there are two new messages which you don't see when you run using the regular nightly:
+
+1) `WARNING: All log messages before absl::InitializeLog() is called are written to STDERR` (really more informational than a warning, in my opinion)
+2) The snippet below is a subset of what you see, this `skipping fork() handlers` message actually appears for _all_ controller and DAQ applications:
+```
+I0000 00:00:1734375559.316994 4109005 fork_posix.cc:75] Other threads are currently calling into gRPC, skipping fork() handlers
+           INFO     ssh_process_manager.py:299      ssh-process-manager:    Booted df-controller uid:                              
+                    7500052e-7df4-4b65-a8fa-4d97662cb84f                                                                           
+'df-controller' (7500052e-7df4-4b65-a8fa-4d97662cb84f) process started
+           INFO     ssh_process_manager.py:220      ssh-process-manager:    Booting user: "jofreema"                               
+                    session: "minimal"                                                                                             
+                    name: "dfo-01"                                                                                                 
+                    tree_id: "0.0.0"                                                                                               
+                                                                                                                                   
+I0000 00:00:1734375559.333264 4109005 fork_posix.cc:75] Other threads are currently calling into gRPC, skipping fork() handlers
+           INFO     ssh_process_manager.py:299      ssh-process-manager:    Booted dfo-01 uid: 08b9cc5b-4d3b-4690-b8b3-18191e3d2075
+'dfo-01' (08b9cc5b-4d3b-4690-b8b3-18191e3d2075) process started
+           INFO     ssh_process_manager.py:220      ssh-process-manager:    Booting user: "jofreema"                               
+                    session: "minimal"                                                                                             
+                    name: "df-01"                                                                                                  
+                    tree_id: "0.0.1"                                                                                      
+```
+
+
 ## NFDT_DEV_241213_A9
 
+Here, Python 3.11.7 was used. However, running `minimal_system_quick_test.py` there's an immediate failure thanks to the [`dataclasses` module](https://docs.python.org/3/library/dataclasses.html):
 
+```
+(dbt) [jofreema@np04-srv-019 /nfs/sw/work_dirs/jcfree/NFDT_DEV_241213_A9]$ pytest -s -v $DAQSYSTEMTEST_SHARE/integtest/minimal_system_quick_test.py
+======================================================= test session starts =======================================================
+platform linux -- Python 3.11.7, pytest-8.3.3, pluggy-1.5.0 -- /nfs/sw/work_dirs/jcfree/NFDT_DEV_241213_A9/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /cvmfs/dunedaq-development.opensciencegrid.org/nightly/NFDT_DEV_241213_A9/spack-0.22.0
+configfile: pytest.ini
+plugins: anyio-4.6.2.post1, integrationtest-3.1.0
+collected 0 items / 1 error                                                                                                       
+
+============================================================= ERRORS ==============================================================
+_ ERROR collecting opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/daqsystemtest-NFDT_DEV_241213_A9-5mfgaaoiauk5tv2cp65bc2fiwiy3vvtc/share/integtest/minimal_system_quick_test.py _
+/cvmfs/dunedaq-development.opensciencegrid.org/nightly/NFDT_DEV_241213_A9/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/daqsystemtest-NFDT_DEV_241213_A9-5mfgaaoiauk5tv2cp65bc2fiwiy3vvtc/share/integtest/minimal_system_quick_test.py:6: in <module>
+    import integrationtest.data_classes as data_classes
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+.venv/lib/python3.11/site-packages/_pytest/assertion/rewrite.py:184: in exec_module
+    exec(co, module.__dict__)
+.venv/lib/python3.11/site-packages/integrationtest/data_classes.py:21: in <module>
+    @dataclass
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.2/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/python-3.11.7-svtllxgwlzx3niutdi32fxz7wbaapnbs/lib/python3.11/dataclasses.py:1230: in dataclass
+    return wrap(cls)
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.2/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/python-3.11.7-svtllxgwlzx3niutdi32fxz7wbaapnbs/lib/python3.11/dataclasses.py:1220: in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.2/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/python-3.11.7-svtllxgwlzx3niutdi32fxz7wbaapnbs/lib/python3.11/dataclasses.py:958: in _process_class
+    cls_fields.append(_get_field(cls, name, type, kw_only))
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.2/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/python-3.11.7-svtllxgwlzx3niutdi32fxz7wbaapnbs/lib/python3.11/dataclasses.py:815: in _get_field
+    raise ValueError(f'mutable default {type(f.default)} for field '
+E   ValueError: mutable default <class 'integrationtest.data_classes.DROMap_config'> for field dro_map_config is not allowed: use default_factory
+===================================================== short test summary info =====================================================
+ERROR ../../../../../cvmfs/dunedaq-development.opensciencegrid.org/nightly/NFDT_DEV_241213_A9/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-13.2.0/daqsystemtest-NFDT_DEV_241213_A9-5mfgaaoiauk5tv2cp65bc2fiwiy3vvtc/share/integtest/minimal_system_quick_test.py - ValueError: mutable default <class 'integrationtest.data_classes.DROMap_config'> for field dro_map_config is not allowed: use ...
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+======================================================== 1 error in 4.93s =========================================================
+```
 
 
 
