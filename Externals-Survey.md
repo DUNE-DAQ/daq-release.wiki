@@ -48,36 +48,36 @@
 
 # Python packages
 
-| |current | NFDT_DEV_241129_A9 | Latest |
-|--|----------|-----|-----|
-|anytree   |2.8.0 | 2.12.1 | " | 
-|click     |8.1.7 | " | " |
-|click-didyoumean | 0.3.0 | 0.3.1 | " |
-|click-shell | 2.1 | " | " |
-|colorama | 0.4.4 | 0.4.6 | " |
-|deepdiff | 6.3.1 | 8.0.1 | " |
-|Flask | 2.1.1 | 3.1.0 | " |
-|Flask-Cors| 3.0.10 | 5.0.0 | " |
-|Flask-Caching| X | 2.3.0 | " |
-|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " |
-|Flask-RESTful| 0.3.9 | 0.3.10 | " |
-|Flask-SQLAlchemy| X | 3.1.1 | " |
-|graphviz| 0.16 | 0.20.3 | " |
-|h5py| 3.7.0 | 3.12.1 | " |
-|httpx| 0.23.3 | 0.27.2 | 0.28.0 | 
-|kubernetes| 23.6.0 | 31.0.0 | " |
-|matplotlib| X | 3.9.2 | 3.9.3 |
-|numpy | 1.24 | 2.1.3 | " |
-|pandas| X | 2.2.3 | " |
-|pexpect| 4.8.0 | 4.9.0 | " |
-|psutil| 5.9.0 | 6.1.0 | " |
-|py| 1.10.0 | 1.11.0 | " |
-|pytest| 8.3.3 | " | 8.3.4 | 
-|python-ipmi| 0.5.1 | 0.5.7 |
-|rsa| 4.8 | 4.9 | " |
-|sh| 1.14.1 | 2.1.0 | " |
-|textual| 0.83.0 | 0.87.1 | 0.88.1 |
-|transitions| 0.8.10 | 0.9.2 | " |
+| |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | Latest |
+|--|----------|---|--|-----|
+|anytree   |2.8.0 | 2.12.1 | " | " |
+|click     |8.1.7 | " | " | " |
+|click-didyoumean | 0.3.0 | 0.3.1 | " | " |
+|click-shell | 2.1 | " | " | " |
+|colorama | 0.4.4 | 0.4.6 | " | " |
+|deepdiff | 6.3.1 | 8.0.1 | " | " |
+|Flask | 2.1.1 | 3.1.0 | " | " |
+|Flask-Cors| 3.0.10 | 5.0.0 | " | " |
+|Flask-Caching| X | 2.3.0 | " | " |
+|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " | " |
+|Flask-RESTful| 0.3.9 | 0.3.10 | " | " |
+|Flask-SQLAlchemy| X | 3.1.1 | " | " |
+|graphviz| 0.16 | 0.20.3 | " | " |
+|h5py| 3.7.0 | 3.12.1 | " | " |
+|httpx| 0.23.3 | 0.27.2 | " | 0.28.0 | 
+|kubernetes| 23.6.0 | 31.0.0 | " | " |
+|matplotlib| X | 3.9.2 | " | 3.9.3 |
+|numpy | 1.24 | 2.1.3 | " | " |
+|pandas| X | 2.2.3 | " | " |
+|pexpect| 4.8.0 | 4.9.0 | " | " |
+|psutil| 5.9.0 | 6.1.0 | " | " |
+|py| 1.10.0 | 1.11.0 | " | " |
+|pytest| 8.3.3 | " | " | 8.3.4 | 
+|python-ipmi| 0.5.1 | 0.5.7 | " | " |
+|rsa| 4.8 | 4.9 | " | " |
+|sh| 1.14.1 | 2.1.0 | " | " |
+|textual| 0.83.0 | 0.87.1 | " | 0.88.1 |
+|transitions| 0.8.10 | 0.9.2 | " | " |
 
 # Notes on vendored `package.py`s
 
@@ -195,6 +195,10 @@ Obviously needed
 
 _**uhal**_:
 Not in builtin, obviously needed. Untouched since September 2022. 
+
+# Notes on specific nightlies
+
+## NFDT_DEV_241213_A9
 
 
 
