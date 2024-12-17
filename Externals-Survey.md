@@ -47,7 +47,7 @@
  
 _n.b. Pistache version `dunedaq-v2.8.0` between `NFDT_DEV_241129_A9` and `NFDT_DEV_241216_A9` had a patch added so it would build in gcc 13.2.0_
 
-_n.b. Python `3.11.7` was used for the not-shown-above test build `NFDT_DEV_241213_A9`, but caused an immediate failure of `drunc`; see later in this document for more. 
+_n.b. Python `3.11.7` was used for the not-shown-above test build `NFDT_DEV_241213_A9`, but caused an immediate failure of `drunc`; see later in this document for more._ 
 
 # Python packages
 
