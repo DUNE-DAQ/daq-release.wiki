@@ -1,4 +1,3 @@
-**JCF, Dec-2-2024**
 
 # Spack Packages
 
@@ -33,7 +32,7 @@
 |nlohmann-json   | 3.9.0          | 3.11.2             |"       | "     | "        |3.11.3   |
 |numactl         | 2.0.14         | "                  |"  | "   | "               |   |
 |openssh         | 8.7p1          | 9.7p1              |"    | "    | "            |    |
-|openssl         | 1.1.1t         | 1.1.1t             |" | " | 3.3.0                |     |
+|openssl         | 1.1.1t         | "             |" | " | 3.3.0                |     |
 |pistache        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | dunedaq-v2.8.0* | "                    |"     |
 |pkgconf         | 2.2.0          | "                  |"  | "      | "            |       |
 |protobuf        | 4.24.4         | "           | "       |"   | "                 |29.0    |
@@ -225,7 +224,11 @@ I0000 00:00:1734375559.333264 4109005 fork_posix.cc:75] Other threads are curren
                     name: "df-01"                                                                                                  
                     tree_id: "0.0.1"                                                                                      
 ```
-
+Despite the message, integration test performance very much comparable with the regular nightlies: https://github.com/DUNE-DAQ/daq-release/actions/runs/12088527284 . One thing, however, that's appeared in the output of `listrev_test.py` (but not the tests from `integrationtest` are SIGHUP messages (reproduced below). It's not clear this is actually a problem since this always occurs after the data taking is complete and the system has been wound down
+```
+Problem(s) found in logfile /tmp/pytest-of-dunedaq/pytest-1998/run4/log_dunedaq_lr-session_local-connection-server.txt:
+Error: 2-16 19:35:37 -0600] [4080069] [ERROR] Worker (pid:4080077) was sent SIGHUP!
+```
 
 ## NFDT_DEV_241213_A9
 
@@ -272,7 +275,7 @@ ERROR ../../../../../cvmfs/dunedaq-development.opensciencegrid.org/nightly/NFDT_
 
 ## NFDT_DEV_241214_A9
 
-The major difference wrt the `NFDT_DEV_241213_A9` nightly is that Python gets reverted back to the "classic" `3.10.10` rather than the `3.11.7` given the failures from `dataclasses`. The main sticking point this time is that when running `minimal_system_quick_test.py`, while the configuration transition goes off without a hitch, the start transition reliably hangs for every process, controller or DAQ:
+The major difference wrt the `NFDT_DEV_241213_A9` nightly is that Python gets reverted back to the "classic" `3.10.10` rather than the `3.11.7` given the failures from `dataclasses`. The main sticking point this time is that when running `minimal_system_quick_test.py`, while the configuration transition goes off without a hitch, the start transition reliably hangs for every process, whether it's a controller process or DAQ process (e.g., mlt, df-01, etc.):
 ```
 Running transition 'start' on controller 'root-controller'
 [16:03:03] ERROR    shell_utils.py:138      controller_driver:      Command 'execute_fsm_command' failed
@@ -289,6 +292,8 @@ you'd always see a hang after `Sending POST request ...` for the start transitio
 ```
 This is what led me to hypothesize that the problem had to do with the Pistache package which `restcmd` depends on and which I'd bumped up from its classic, October 2020 commit to a December 2024 commit between `NFDT_DEV_241129_A9` and `NFDT_DEV_241214_A9`.
 
+Now, another important point: whether it's because of the bump from gcc 12.1.0 to gcc 13.2.0 or the bump of folly from 2021.12.13.00 to 2024.12.02.00, it seems folly refuses to link to a translation unit if it can tell that the translation unit was built with a different set of flags (it uses `F14LinkCheck` for this). As a result, since `fdreadoutlibs` uses the `-mavx2` option to access Advanced Vector Extensions 2, I needed to move this flag into daq-cmake's `daq_setup_environment` so that all code would build with it. 
+
 ## NFDT_DEV_241216_A9
 
 As just mentioned, the major change here was to revert Pistache to its October 2020 commit, which we've been using for years. With one catch: I had to add a patch in order for it to build against gcc 13.2.0 rather than 12.1.0. It's the same change I've made in other packages, namely, adding `<cXXXXXX>` includes where needed (e.g., `<cstdlib>`). 
@@ -296,11 +301,5 @@ As just mentioned, the major change here was to revert Pistache to its October 2
 With this change made, the hang went away. E.g., integration tests worked about as well as you'd expect, especially given the recent woes of `daq.fnal.gov`: https://github.com/DUNE-DAQ/daq-release/actions/runs/12364412829
 
 Having said that, a couple of things to note:
-1. The `listrev_test.py` has a higher failure rate than the normal `NFD_...` nightly because of messages like this. It's not clear this is actually a problem since this always occurs after the data taking is complete and the system has been wound down
-```
-Problem(s) found in logfile /tmp/pytest-of-dunedaq/pytest-1998/run4/log_dunedaq_lr-session_local-connection-server.txt:
-Error: 2-16 19:35:37 -0600] [4080069] [ERROR] Worker (pid:4080077) was sent SIGHUP!
-```
-While in the integration tests in the link there are a couple of other problems seen, it's not clear that these are a result of the updated externals, and furthermore when running `listrev_test.py` at the command line on `np04-srv-019` the errors are _exclusively_ the `SIGHUP` complaints. 
 
-1. The integration tests (and builds, etc.) don't seem to work on `protodune-daq01.fnal.gov`. Will be investigated but I wonder if it's related to (1) the jump from gcc 12.1.0 to gcc 13.2.0 and/or (2) the expanded instruction set from the `-mavx2` option passed to gcc. 
+1. Specifically on `protodune-daq01.fnal.gov`, the integration tests (and builds, etc.) don't seem to work. Will be investigated but I wonder if it's related to (1) the jump from gcc 12.1.0 to gcc 13.2.0 and/or (2) the expanded instruction set from the `-mavx2` option passed to gcc. On the np04 cluster and `daq.fnal.gov`, this doesn't show up. 
