@@ -3,7 +3,7 @@
 # Spack Packages
 
 * `Current`: what's in ext-v2.1, i.e. the externals used by our current nightlies
-* `NFDT_DEV_241129_A9`: what's in the still-in-development ext-v2.2 and used by that particular test nightly
+* `NFDT_DEV_24<MMDD>_A9`: what's in the still-in-development ext-v2.2 and used by that particular test nightly
 * `Preferred (no checksum)`: the version labeled as "Preferred" in the latest `package.py`
 * `Latest from checksum`: latest version if you run `spack checksum <package>`
 
