@@ -294,3 +294,13 @@ This is what led me to hypothesize that the problem had to do with the Pistache 
 As just mentioned, the major change here was to revert Pistache to its October 2020 commit, which we've been using for years. With one catch: I had to add a patch in order for it to build against gcc 13.2.0 rather than 12.1.0. It's the same change I've made in other packages, namely, adding `<cXXXXXX>` includes where needed (e.g., `<cstdlib>`). 
 
 With this change made, the hang went away. E.g., integration tests worked about as well as you'd expect, especially given the recent woes of `daq.fnal.gov`: https://github.com/DUNE-DAQ/daq-release/actions/runs/12364412829
+
+Having said that, a couple of things to note:
+1. The `listrev_test.py` has a higher failure rate than the normal `NFD_...` nightly because of messages like this. It's not clear this is actually a problem since this always occurs after the data taking is complete and the system has been wound down
+```
+Problem(s) found in logfile /tmp/pytest-of-dunedaq/pytest-1998/run4/log_dunedaq_lr-session_local-connection-server.txt:
+Error: 2-16 19:35:37 -0600] [4080069] [ERROR] Worker (pid:4080077) was sent SIGHUP!
+```
+While in the integration tests in the link there are a couple of other problems seen, it's not clear that these are a result of the updated externals, and furthermore when running `listrev_test.py` at the command line on `np04-srv-019` the errors are _exclusively_ the `SIGHUP` complaints. 
+
+1. The integration tests (and builds, etc.) don't seem to work on `protodune-daq01.fnal.gov`. Will be investigated but I wonder if it's related to (1) the jump from gcc 12.1.0 to gcc 13.2.0 and/or (2) the expanded instruction set from the `-mavx2` option passed to gcc. 
