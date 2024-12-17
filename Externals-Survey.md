@@ -51,36 +51,36 @@ _n.b. Python `3.11.7` was used for the not-shown-above test build `NFDT_DEV_2412
 
 # Python packages
 
-| |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | Latest |
-|--|----------|---|--|-----|
-|anytree   |2.8.0 | 2.12.1 | " | " |
-|click     |8.1.7 | " | " | " |
-|click-didyoumean | 0.3.0 | 0.3.1 | " | " |
-|click-shell | 2.1 | " | " | " |
-|colorama | 0.4.4 | 0.4.6 | " | " |
-|deepdiff | 6.3.1 | 8.0.1 | " | " |
-|Flask | 2.1.1 | 3.1.0 | " | " |
-|Flask-Cors| 3.0.10 | 5.0.0 | " | " |
-|Flask-Caching| X | 2.3.0 | " | " |
-|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " | " |
-|Flask-RESTful| 0.3.9 | 0.3.10 | " | " |
-|Flask-SQLAlchemy| X | 3.1.1 | " | " |
-|graphviz| 0.16 | 0.20.3 | " | " |
-|h5py| 3.7.0 | 3.12.1 | " | " |
-|httpx| 0.23.3 | 0.27.2 | " | 0.28.0 | 
-|kubernetes| 23.6.0 | 31.0.0 | " | " |
-|matplotlib| X | 3.9.2 | " | 3.9.3 |
-|numpy | 1.24 | 2.1.3 | " | " |
-|pandas| X | 2.2.3 | " | " |
-|pexpect| 4.8.0 | 4.9.0 | " | " |
-|psutil| 5.9.0 | 6.1.0 | " | " |
-|py| 1.10.0 | 1.11.0 | " | " |
-|pytest| 8.3.3 | " | " | 8.3.4 | 
-|python-ipmi| 0.5.1 | 0.5.7 | " | " |
-|rsa| 4.8 | 4.9 | " | " |
-|sh| 1.14.1 | 2.1.0 | " | " |
-|textual| 0.83.0 | 0.87.1 | " | 0.88.1 |
-|transitions| 0.8.10 | 0.9.2 | " | " |
+| |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | NFDT_DEV_241216_A9 | Latest |
+|--|----------|---|--|---|--|
+|anytree   |2.8.0 | 2.12.1 | " | " | " |
+|click     |8.1.7 | " | " | " |" |
+|click-didyoumean | 0.3.0 | 0.3.1 | " | " |" |
+|click-shell | 2.1 | " | " | " |" |
+|colorama | 0.4.4 | 0.4.6 | " | " |" |
+|deepdiff | 6.3.1 | 8.0.1 | " | " |" |
+|Flask | 2.1.1 | 3.1.0 | " | " |" |
+|Flask-Cors| 3.0.10 | 5.0.0 | " | " |" |
+|Flask-Caching| X | 2.3.0 | " | " |" |
+|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " | " |" |
+|Flask-RESTful| 0.3.9 | 0.3.10 | " | " |" |
+|Flask-SQLAlchemy| X | 3.1.1 | " | " |" |
+|graphviz| 0.16 | 0.20.3 | " | " |" |
+|h5py| 3.7.0 | 3.12.1 | " | " |" |
+|httpx| 0.23.3 | 0.27.2 | " |" | 0.28.0 | 
+|kubernetes| 23.6.0 | 31.0.0 | " | " |" |
+|matplotlib| X | 3.9.2 | " |" | 3.9.3 |
+|numpy | 1.24 | 2.1.3 | " | " |" |
+|pandas| X | 2.2.3 | " | " |" |
+|pexpect| 4.8.0 | 4.9.0 | " | " |" |
+|psutil| 5.9.0 | 6.1.0 | " | " |" |
+|py| 1.10.0 | 1.11.0 | " | " |" |
+|pytest| 8.3.3 | " | " | " |8.3.4 | 
+|python-ipmi| 0.5.1 | 0.5.7 | " | " |" |
+|rsa| 4.8 | 4.9 | " | " |" |
+|sh| 1.14.1 | 2.1.0 | " | " |" |
+|textual| 0.83.0 | 0.87.1 | " |" | 0.88.1 |
+|transitions| 0.8.10 | 0.9.2 | " | " |" |
 
 # Notes on vendored `package.py`s
 
@@ -270,5 +270,27 @@ ERROR ../../../../../cvmfs/dunedaq-development.opensciencegrid.org/nightly/NFDT_
 ======================================================== 1 error in 4.93s =========================================================
 ```
 
+## NFDT_DEV_241214_A9
 
+The major difference wrt the `NFDT_DEV_241213_A9` nightly is that Python gets reverted back to the "classic" `3.10.10` rather than the `3.11.7` given the failures from `dataclasses`. The main sticking point this time is that when running `minimal_system_quick_test.py`, while the configuration transition goes off without a hitch, the start transition reliably hangs for every process, controller or DAQ:
+```
+Running transition 'start' on controller 'root-controller'
+[16:03:03] ERROR    shell_utils.py:138      controller_driver:      Command 'execute_fsm_command' failed
+                    on 'mlt' (response flag 'DRUNC_EXCEPTION_THROWN')
+```
+and if you looked at an individual process log, whereas you'd see something like this for the configuration transition:
+```
+2024-Dec-14 15:51:47,687 LOG [void dunedaq::restcmd::RestEndpoint::handleResponseCommand(const dunedaq::restcmd::cmdobj_t&, dunedaq::cmdlib::cmd::CommandReply&) at /tmp/root/spack-stage/spack-stage-restcmd-NBT_DEV_241214_A9-oz47s7aon65lh4f2ncc6ku4dhn4msxgl/spack-src/src/RestEndpoint.cpp:102] Sending POST request to daq.fnal.gov:59469/response
+2024-Dec-14 15:51:47,781 LOG [dunedaq::restcmd::RestEndpoint::handleResponseCommand(const dunedaq::restcmd::cmdobj_t&, dunedaq::cmdlib::cmd::CommandReply&)::<lambda(Pistache::Http::Response)> at /tmp/root/spack-stage/spack-stage-restcmd-NBT_DEV_241214_A9-oz47s7aon65lh4f2ncc6ku4dhn4msxgl/spack-src/src/RestEndpoint.cpp:109] Response code = OK
+```
+you'd always see a hang after `Sending POST request ...` for the start transition:
+```
+2024-Dec-14 15:51:49,809 LOG [void dunedaq::restcmd::RestEndpoint::handleResponseCommand(const dunedaq::restcmd::cmdobj_t&, dunedaq::cmdlib::cmd::CommandReply&) at /tmp/root/spack-stage/spack-stage-restcmd-NBT_DEV_241214_A9-oz47s7aon65lh4f2ncc6ku4dhn4msxgl/spack-src/src/RestEndpoint.cpp:102] Sending POST request to daq.fnal.gov:59469/response
+```
+This is what led me to hypothesize that the problem had to do with the Pistache package which `restcmd` depends on and which I'd bumped up from its classic, October 2020 commit to a December 2024 commit between `NFDT_DEV_241129_A9` and `NFDT_DEV_241214_A9`.
 
+## NFDT_DEV_241216_A9
+
+As just mentioned, the major change here was to revert Pistache to its October 2020 commit, which we've been using for years. With one catch: I had to add a patch in order for it to build against gcc 13.2.0 rather than 12.1.0. It's the same change I've made in other packages, namely, adding `<cXXXXXX>` includes where needed (e.g., `<cstdlib>`). 
+
+With this change made, the hang went away. E.g., integration tests worked about as well as you'd expect, especially given the recent woes of `daq.fnal.gov`: https://github.com/DUNE-DAQ/daq-release/actions/runs/12364412829
