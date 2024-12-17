@@ -7,43 +7,48 @@
 * `Preferred (no checksum)`: the version labeled as "Preferred" in the latest `package.py`
 * `Latest from checksum`: latest version if you run `spack checksum <package>`
 
-|                | Current        | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9  |Preferred (no checksum)  | Latest from checksum |
-|----------------|----------------|--------------------|---------------------|---------------------|---------------------|
-|abseil-cpp      | 20240116.2     | "                  | "                     | "                   |20240722.0 |
-|boost           | 1.77.0         | 1.85.0             | "                    | "                   |1_87_0_b1 |
-|cetlib          | 3.18.01        | "                  | "                    | "                   |"         |
-|cli11           | 2.3.2          | "                  | "                    | "                    |2.4.2     |
-|cmake           | 3.26.3         | "                  | "                    | 3.27.9               |3.31.1    |    
-|cppzmq          | 4.8.1          | 4.10.0             | "                    | "                    |"           |
-|cyrus-sasl      | 2.1.27         | X                  | X                    |X                    |  X           |
-|dpdk            | 22.11          | "                  | "                    | 23.03                |"             |
-|felix-software  | dunedaq-v4.2.0 | "                  | fddaq-v5.3.0       | "                    |"              |
-|fmt             | 8.1.1          | 10.2.1             |"                     | "                    |11.0.2         |
-|folly           | 2021.12.13.00  | "                  | 2024.12.02.00        | 2021.05.24.00        |2024.12.02.00   |
-|gcc             | 12.1.0         | "                  | 13.2.0               | 13.2.0               |     |
-|gdb             | 13.1           | "                  |14.1                 |  14.1  |     |
-|grpc            | 1.65.1         | "                  |"                    |  " |           |
-|highfive        | 2.7.1          | "                  | " | 2.9.0                |3.0.0-beta1   |
-|intel-tbb       | 2020.3         | "                  |2021.9.0   |"          |2022.0.0     |
-|krb5            | 1.19.2         | X                  |X                 | X   |  X    |
-|librdkafka      | 1.7.0          | "                | "  |2.2.0                |2.6.1  |
-|msgpack-c       | 3.3.0          | "                  |"    | "                |7.0.0   |
-|ninja           | 1.10.0         | "                  | 1.11.1 |"               |        |
-|nlohmann-json   | 3.9.0          | 3.11.2             |"       | "             |3.11.3   |
-|numactl         | 2.0.14         | "                  |"  | "                  |   |
-|openssh         | 8.7p1          | 9.7p1              |"    | "                |    |
-|openssl         | 1.1.1t         | 1.1.1t             |" | 3.3.0                |     |
-|pistache        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | "                    |"     |
-|pkgconf         | 2.2.0          | "                  |"  | "                  |       |
-|protobuf        | 4.24.4         | "                  |"   | "                 |29.0    |
-|pugixml         | 1.12.1         | "                  |" | 1.13                 |        |
-|py-moo          | 0.6.7          | "                  |"   | "                 |"       |
-|py-pybind11     | 2.6.2          | 2.12.0             |"   | "                  |2.13.6  |
-|python*          | 3.10.10        | "                 | " |3.11.6               |    |
-|qt              | 5.15.12        | "                  |"    | "                |    |
-|trace           | 3.17.14        | "                  |"   | "                 |     |
-|uhal            | 2.8.1          | "                  |"   | "                 |"     |
+|                | Current        | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9  |NFDT_DEV_241216_A9 | Preferred (no checksum)  | Latest from checksum |
+|----------------|----------------|--------------------|---------------------|---------------------|-------------------------|---------------------|
+|abseil-cpp      | 20240116.2     | "                  | "                     | "                   | "              
+  | 20240722.0 |
+|boost           | 1.77.0         | 1.85.0             | "                    | "                 | "  |1_87_0_b1 |
+|cetlib          | 3.18.01        | "                  | "                    | "                 | "  |"         |
+|cli11           | 2.3.2          | "                  | "                    | "                | "    |2.4.2     |
+|cmake           | 3.26.3         | "                  | "              | "      | 3.27.9               |3.31.1    |    
+|cppzmq          | 4.8.1          | 4.10.0             | "                    | "       | "             |"           |
+|cyrus-sasl      | 2.1.27         | X                  | X                    |X            | X        |  X           |
+|dpdk            | 22.11          | "                  | "              | "      | 23.03                |"             |
+|felix-software  | dunedaq-v4.2.0 | "                  | fddaq-v5.3.0       | "           | "         |"              |
+|fmt             | 8.1.1          | 10.2.1             |"                     | "        | "            |11.0.2         |
+|folly           | 2021.12.13.00  | "                  | 2024.12.02.00        | " | 2021.05.24.00        |2024.12.02.00   |
+|gcc             | 12.1.0         | "                  | 13.2.0           | "    | "               |     |
+|gdb             | 13.1           | "                  |14.1                 |  " | "  |     |
+|grpc            | 1.65.1         | "                  |"                    |  " |  " |         |
+|highfive        | 2.7.1          | "                  | " | " | 2.9.0                |3.0.0-beta1   |
+|intel-tbb       | 2020.3         | "                  |2021.9.0   |"   | "       |2022.0.0     |
+|krb5            | 1.19.2         | X                  |X             | X    | X   |  X    |
+|librdkafka      | 1.7.0          | "                | "  | " | 2.2.0                |2.6.1  |
+|msgpack-c       | 3.3.0          | "                  |"    | "   | "             |7.0.0   |
+|ninja           | 1.10.0         | "                  | 1.11.1? |1.10.0               |        |
+|nlohmann-json   | 3.9.0          | 3.11.2             |"       | "     | "        |3.11.3   |
+|numactl         | 2.0.14         | "                  |"  | "   | "               |   |
+|openssh         | 8.7p1          | 9.7p1              |"    | "    | "            |    |
+|openssl         | 1.1.1t         | 1.1.1t             |" | " | 3.3.0                |     |
+|pistache        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | dunedaq-v2.8.0* | "                    |"     |
+|pkgconf         | 2.2.0          | "                  |"  | "      | "            |       |
+|protobuf        | 4.24.4         | "           | "       |"   | "                 |29.0    |
+|pugixml         | 1.12.1         | "    | "              |" | 1.13                 |        |
+|py-moo          | 0.6.7          | "           | "       |"   | "                 |"       |
+|py-pybind11     | 2.6.2          | 2.12.0             |"   | "           | "       |2.13.6  |
+|python*          | 3.10.10        | "                 | " |"              | 3.11.7 |   |
+|qt              | 5.15.12        | "                  |"    | "      | "          |    |
+|trace           | 3.17.14        | "                  |"   | "            | "     |     |
+|uhal            | 2.8.1          | "                  |"   | "         | "        |"     |
  
+_n.b. Pistache version `dunedaq-v2.8.0` between `NFDT_DEV_241129_A9` and `NFDT_DEV_241216_A9` had a patch added so it would build in gcc 13.2.0_
+
+_n.b. Python `3.11.7` was used for the not-shown-above test build `NFDT_DEV_241213_A9`, but caused an immediate failure of `drunc`; see later in this document for more. 
+
 # Python packages
 
 | |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | Latest |
