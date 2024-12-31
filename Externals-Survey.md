@@ -308,3 +308,15 @@ With this change made, the hang went away. E.g., integration tests worked about 
 Having said that, a couple of things to note:
 
 1. Specifically on `protodune-daq01.fnal.gov`, the integration tests (and builds, etc.) don't seem to work. Will be investigated but I wonder if it's related to (1) the jump from gcc 12.1.0 to gcc 13.2.0 and/or (2) the expanded instruction set from the `-mavx2` option passed to gcc. On the np04 cluster and `daq.fnal.gov`, this doesn't show up. 
+
+## NFDT_DEV_241230_A9
+
+The main change here is that now, rather than building `folly` + all the DUNE DAQ packages with the `-mavx2` option as was the case for `NFDT_DEV_241214_A9` and `NFDT_DEV_241216_A9`, I build it with the `FOLLY_F14_FORCE_FALLBACK` preprocessor `#define`d and set to `1`. I also build the DUNE DAQ packages this way. This allows `folly` to link against translation units with different build flags.
+
+Note that with this change, it's possible to build the full DUNE DAQ stack on `protodune-daq01.fnal.gov` whereas it wasn't before (in fact, this was done to create `NFDU_DEV_241230_A9`, same as `NFDT_DEV_241230_A9` except the choice of build machine). The integration tests continue to fail, but get further than under `NFDT_DEV_241216_A9`. Whereas with the `NFDT_DEV_241216_A9` integration tests on `protodune-daq01` nothing even booted (https://github.com/DUNE-DAQ/daq-release/actions/runs/12376009563) now with `NFDU_DEV_241216_A9` things boot, but all the applications then crash (https://github.com/DUNE-DAQ/daq-release/actions/runs/12376009563). 
+
+Digging down, what I know so far is that if, in a `NFDU_DEV_241230_A9`-based work area on `protodune-daq01` I try this directly from the command line:
+```
+daq_application -s minimal --name mlt -c rest://localhost:0 --configurationService oksconflibs:/tmp/pytest-of-dunedaq/pytest-18/config0/integtest-session-resolved.data.xml
+```
+then there's a crash with a complaint about an Illegal Instruction (this is an example of a `daq_application` call done during integration tests). Will investigate some more, though it's important to note that the integration tests run fine on `np04` and `daq.fnal.gov`. 
