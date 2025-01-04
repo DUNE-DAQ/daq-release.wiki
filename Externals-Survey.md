@@ -234,6 +234,10 @@ Despite the message, integration test performance very much comparable with the 
 Problem(s) found in logfile /tmp/pytest-of-dunedaq/pytest-1998/run4/log_dunedaq_lr-session_local-connection-server.txt:
 Error: 2-16 19:35:37 -0600] [4080069] [ERROR] Worker (pid:4080077) was sent SIGHUP!
 ```
+_Followup_ : 
+The `skipping fork() handlers` message appears since the `grpcio` Python package has been bumped from `1.63.0` to `1.68.0`. As can be seen from https://github.com/grpc/grpc, between those two versions the logging system used in `grpc` switched from an in-house one over to `abseil`; this also explains the `WARNING: All log messages ...` message.
+
+Somewhat similarly, in the case of the messages appearing as `[ERROR] Worker (pid:4080077) was sent SIGHUP!`, this is also related to a change in the way information is logged. In this case, [`gunicorn`](https://github.com/benoitc/gunicorn) was bumped from `20.1.0` to `23.0.0`, and in between those versions the `./gunicorn/arbiter.py` was updated so that what would have previously been a warning (e.g. `[WARNING] Worker with pid 2381488 was terminated due to signal 1`) became an error (`[ERROR] Worker (pid:2371972) was sent SIGHUP!`)
 
 ## NFDT_DEV_241213_A9
 
