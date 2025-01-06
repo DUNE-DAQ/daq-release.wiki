@@ -330,3 +330,15 @@ _Followup_ : The Illegal Instruction complaint occurs in other programs as well 
 ## NFDT_DEV_250104_A9
 
 Essentially the only difference here with respect to `NFDT_DEV_241230_A9` is that I bumped `highfive` from version `2.7.1` to `2.9.0`. The version bump was largely opportunistic, a result of my needing to pore over how HighFive brings in HDF5 and adding a patch which accounts for a false warning message it provided claiming that HDF5 doesn't support parallel computing (it does). For more details on what I'm talking about, see [the Issue I filed](https://github.com/DUNE-DAQ/daq-release/issues/420) and the [commit I used to address it](https://github.com/DUNE-DAQ/daq-release/commit/f948f4bfcb5e93272723a21f058c154a58421963). Note I haven't yet closed the Issue since the commit currently exists on the `johnfreeman/update_externals` branch of daq-release and not yet its `develop` branch. 
+
+# A very high-level overview of externals v2.2
+
+- `gcc` is bumped from `12.1.0` to `13.2.0`. This means full support for C++20 (formerly, the `<format>` library wasn't available)
+- `python` did not get bumped; as noted in the section on `NFDT_DEV_241213_A9`, `integrationtest` isn't compatible with the `dataclasses` module which came with the newer version of Python I tried
+- `cmake` did not get bumped; my reasoning being that its version was bumped less than a year ago, plus a fear of rocking the boat with respect to the `daq-cmake` functions
+- _In general_, if version bumps were available for externals packages, I took them. In some cases, however, I didn't - e.g., `dpdk` is such a specialist package that I didn't want to touch it, and a newer version of `fmt` broke `dpdklibs` (plus its use is now deprecated anyway)
+- I may make a couple of final tweaks - e.g., bumping `librdkafka`'s version since Marco's fine with me doing that. 
+- A few packages needed (trivial) patches to build against `gcc` `13.2.0`; this usually involved adding `<cstdlib>` and `<cstdint>` where they'd been missing. So `pistache` and `felix-software` versions `fddaq-v5.3.0` are simply their previous versions, but with these patches added
+- One phenemenon to be aware of is that as package versions are bumped, they tend to add new messages (info, warning, or error). Details on how I handled this can be found in the test-nightly-specific notes above
+- A few of the DUNE DAQ repos needed very minor changes. All of them involved adding the headers I mentioned above (`<cstdlib>` or `<cstdint>`), except for `daq-cmake` (needed to add a preprocessor definition to get `folly` to link correctly) and `cmdlib` (needed to modernize the way it referred to `intel-tbb` in its `CMakeLists.txt`). These changes are all on branches called `johnfreeman/build_against_externals_v2.2`.
+
