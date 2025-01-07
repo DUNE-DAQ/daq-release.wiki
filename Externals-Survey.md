@@ -8,8 +8,7 @@
 
 |                | Current        | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9  |NFDT_DEV_241216_A9 | NFDT_DEV_241230_A9 | NFDT_DEV_250104_A9 | Preferred (no checksum)  | Latest from checksum |
 |----------------|----------------|--------------------|---------------------|---------------------|-------------------------|---------------------|----|---|
-|abseil-cpp      | 20240116.2     | "                  | "                     | "               | " | "   | "              
-  | 20240722.0 |
+|abseil-cpp      | 20240116.2     | "                  | "                     | "               | " | "   | "  | 20240722.0 |
 |boost           | 1.77.0         | 1.85.0             | "     | "               | "                 | "  | " |1_87_0_b1 |
 |cetlib          | 3.18.01        | "                  | "      | "              | "                 | "  |"         | " |
 |cli11           | 2.3.2          | "                  | "    | "                | "                | "  | "   |2.4.2     |
@@ -31,7 +30,7 @@
 |ninja           | 1.10.0         | "                  | 1.11.1? |1.10.0  | "   | "          |        | |
 |nlohmann-json   | 3.9.0          | 3.11.2             |"      | " | "     | "  | "      |3.11.3   |
 |numactl         | 2.0.14         | "                  |"  | "   | " | "      | "        |   |
-|openssh         | 8.7p1          | 9.7p1              |"    | "    | " | "   | "        |    |
+|openssh*         | 8.7p1          | X              |X    | X    | X | X   | X        |    |
 |openssl         | 1.1.1t         | "             |" | " | " | " | 3.3.0                |     |
 |pistache*        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | dunedaq-v2.8.0* | fddaq-v5.3.0* | "      | "              |"     |
 |pkgconf         | 2.2.0          | "                  |"  | "      | "   | "    | "     |       |
@@ -51,6 +50,8 @@ _n.b. Python `3.11.7` was used for the not-shown-above test build `NFDT_DEV_2412
 _n.b. Between `NFDT_241216_A9` and `NFDT_241230_A9`, folly `2024.12.02.00` was rebuilt so that the `-mavx2` option was removed and the `FOLLY_F14_FORCE_FALLBACK` precompiler `#define` was added_ 
 
 _n.b. `fmt` was reverted to its original version since there was a compatibility issue with `dpdklibs`, and its further use is now deprecated anyway_
+
+_n.b. For externals v2.2, `openssh` is a build-only dependency in one or two locations, but it's deleted in the build and unavailable in the nightlies, unlike externals v2.1 where it was a normal external_
 
 # Python packages
 
