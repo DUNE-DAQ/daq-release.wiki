@@ -332,6 +332,11 @@ _Followup_ : The Illegal Instruction complaint occurs in other programs as well 
 
 Essentially the only difference here with respect to `NFDT_DEV_241230_A9` is that I bumped `highfive` from version `2.7.1` to `2.9.0`. The version bump was largely opportunistic, a result of my needing to pore over how HighFive brings in HDF5 and adding a patch which accounts for a false warning message it provided claiming that HDF5 doesn't support parallel computing (it does). For more details on what I'm talking about, see [the Issue I filed](https://github.com/DUNE-DAQ/daq-release/issues/420) and the [commit I used to address it](https://github.com/DUNE-DAQ/daq-release/commit/f948f4bfcb5e93272723a21f058c154a58421963). Note I haven't yet closed the Issue since the commit currently exists on the `johnfreeman/update_externals` branch of daq-release and not yet its `develop` branch. 
 
+One issue I've discovered - and that almost certainly extends back to earlier test releases as well - is that when programs are link against `RdKafka::rdkafka` and/or `RdKafka::rdkafka++` (e.g., as happens in `erskafka`) we get this warning, which I'll need to investigate:
+```
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.2/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-11.4.1/binutils-2.42-7o72ksi4dkzlabij67uk3bmzouupx4mh/bin/ld: warning: libcrypto.so.3, needed by /lib64/libgssapi_krb5.so.2, may conflict with libcrypto.so.1.1
+```
+
 # A very high-level overview of externals v2.2
 
 - `gcc` is bumped from `12.1.0` to `13.2.0`. This means full support for C++20 (formerly, the `<format>` library wasn't available)
