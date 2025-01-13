@@ -351,13 +351,13 @@ This test nightly's build can be found [here](https://github.com/DUNE-DAQ/daq-re
 
 # A very high-level overview of externals v2.2
 
+- `NFDT_DEV_250111_DEV` contains the latest-greatest externals v2.2; I feel that it's ready for general use
 - `gcc` is bumped from `12.1.0` to `13.2.0`. This means full support for C++20 (formerly, the `<format>` library wasn't available)
 - `python` did not get bumped; as noted in the section on `NFDT_DEV_241213_A9`, `integrationtest` isn't compatible with the `dataclasses` module which came with the newer version of Python I tried
 - `cmake` did not get bumped; my reasoning being that its version was bumped less than a year ago, plus a fear of rocking the boat with respect to the `daq-cmake` functions
 - _In general_, if version bumps were available for externals packages, I took them. In some cases, however, I didn't - e.g., `dpdk` is such a specialist package that I didn't want to touch it, and a newer version of `fmt` broke `dpdklibs` (plus its use is now deprecated anyway)
-- I may make a couple of final tweaks - e.g., bumping `librdkafka`'s version since Marco's fine with me doing that. 
-- A few packages needed (trivial) patches to build against `gcc` `13.2.0`; this usually involved adding `<cstdlib>` and `<cstdint>` where they'd been missing. So `pistache` and `felix-software` versions `fddaq-v5.3.0` are simply their previous versions, but with these patches added
+- A few packages needed (trivial) patches to build against `gcc` `13.2.0`; this usually involved adding `<cstdint>` where they'd been missing. So `pistache` and `felix-software` versions `fddaq-v5.3.0` are simply their previous versions, but with these patches added
 - One phenemenon to be aware of is that as package versions are bumped, they tend to add new messages (info, warning, or error). Details on how I handled this can be found in the test-nightly-specific notes above
-- A few of the DUNE DAQ repos needed very minor changes. All of them involved adding the headers I mentioned above (`<cstdlib>` or `<cstdint>`), except for `daq-cmake` (needed to add a preprocessor definition to get `folly` to link correctly) and `cmdlib` (needed to modernize the way it referred to `intel-tbb` in its `CMakeLists.txt`). These changes are all on branches called `johnfreeman/build_against_externals_v2.2`.
+- A few of the DUNE DAQ repos needed very minor changes. All of them involved adding the header I mentioned above (`<cstdint>`), except for `daq-cmake` (needed to add a preprocessor definition to get `folly` to link correctly) and `cmdlib` (needed to modernize the way it referred to `intel-tbb` in its `CMakeLists.txt`). These changes are all on branches called `johnfreeman/build_against_externals_v2.2`.
 - Processes from releases built with `gcc` `13.2.0` result in `Illegal Instruction` errors on `protodune-daq01.fnal.gov`. However, that computer uses processors which were released in 2012, and the code runs fine on computers which chips made in the last decade such as `np04`, `lxplus`, `daq.fnal.gov`, so I'm not too concerned. 
 
