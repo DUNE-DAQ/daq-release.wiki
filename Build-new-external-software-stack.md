@@ -1,3 +1,5 @@
+_JCF, Jan-13-2025: the material in this page is being kept for historical reasons; for up-to-date instructions on how to build the externals stack see https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/Build-new-external-software-stack/_
+
 The steps below has been tested `isc01.fnal.gov` (running `Almalinux9` with `docker-ce` installed) as user `dunedaq`.
 
 
