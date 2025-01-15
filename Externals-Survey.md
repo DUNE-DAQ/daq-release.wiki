@@ -6,42 +6,42 @@
 * `Preferred (no checksum)`: the version labeled as "Preferred" in the latest `package.py`
 * `Latest from checksum`: latest version if you run `spack checksum <package>`
 
-|                | Current        | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9  |NFDT_DEV_241216_A9 | NFDT_DEV_241230_A9 | NFDT_DEV_250104_A9 | NFDT_DEV_250109_A9 | Preferred (no checksum)  | Latest from checksum |
-|----------------|----------------|--------------------|---------------------|---------------------|-------------------------|---------------------|----|---|----|
-|abseil-cpp      | 20240116.2     | "                  | "                     | "               | " | "  | " | "  | 20240722.0 |
-|boost           | 1.77.0         | 1.85.0             | "     | "               | "          | "       | "  | " |1_87_0_b1 |
-|cetlib          | 3.18.01        | "                  | "      | "              | "        | "         | "  |"         | " |
-|cli11           | 2.3.2          | "                  | "    | "                | "       | "         | "  | "   |2.4.2     |
-|cmake           | 3.26.3         | "                  | "   | "           | "   | " | "  | 3.27.9               |3.31.1    |    
-|cppzmq          | 4.8.1          | 4.10.0             | "      | "              | "       | "  | "           |"           | " |
-|cyrus-sasl      | 2.1.27         | X                  | X       | X             |X            | X        |  X           | X |
-|dpdk            | 22.11          | "                  | "          | "    | "    | "  | " | 23.03                |"             |
-|felix-software  | dunedaq-v4.2.0 | "                  | fddaq-v5.3.0       | "     | "      | "    | "     |"              |" |
-|fmt*             | 8.1.1          | 10.2.1             |"                     | "        | 8.1.1 | " | " | 10.2.1            |11.0.2         |
-|folly*           | 2021.12.13.00  | "                  | 2024.12.02.00        | " | " | " | " | 2021.05.24.00        |2024.12.02.00   |
-|gcc             | 12.1.0         | "                  | 13.2.0           | "    | "   | "     | "   | "    |     |
-|gdb             | 13.1           | "                  |14.1                 |  " | "  | " | " | " |   |
-|grpc            | 1.65.1         | "                  |"                    | " | " |  " | " | " |       |
-|highfive        | 2.7.1          | "                  | " | " | " | 2.9.0   | "     | "        |3.0.0-beta1   |
-|intel-tbb       | 2020.3         | "                  |2021.9.0   |"   | "  | "  | " | "  |2022.0.0     |
-|krb5            | 1.19.2         | X                  |X             | X    | X  | X | 1.20.1 |  "    | 1.21.3 |
-|librdkafka      | 1.7.0          | "                | "  | " | " | " | 2.2.0   | "             |2.6.1  |
-|msgpack-c       | 3.3.0          | "                  |"   | " | "   | " | "  | "          |7.0.0   |
-|ninja           | 1.10.0         | "                  | 1.11.1? |1.10.0  | "  | " | "          |        | |
-|nlohmann-json   | 3.9.0          | 3.11.2             |"      | " | "     | " | " | "      |3.11.3   |
-|numactl         | 2.0.14         | "                  |"  | "   | " | "    | "  | "        |   |
-|openssh*         | 8.7p1          | X              |X    | X    | X | X   | 9.7p1| "        | 9.9p1   |
-|openssl         | 1.1.1t         | "             |" | " | " | " | " | 3.3.0                |     |
-|pistache*        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | dunedaq-v2.8.0* | fddaq-v5.3.0* | "  | "    | "              |"     |
-|pkgconf         | 2.2.0          | "                  |"  | "      | "   | "  | "  | "     |   2.3.0    |
-|protobuf        | 4.24.4         | "           | "       |"   | "   | "     | "    | "     |29.0    |
-|pugixml         | 1.12.1         | "    | "              |" | " | " | " | 1.13                 |        |
-|py-moo          | 0.6.7          | "           | "       |"   | "   | " | "   | "          |"       |
-|py-pybind11     | 2.6.2          | 2.12.0             |"   | " | "      | "    | "  | "     |2.13.6  |
-|python*          | 3.10.10        | "                 | " |"      | "     | " | "  | 3.11.7 |   |
-|qt              | 5.15.12        | "                  |"    | "    | " | " | " | "         |    |
-|trace           | 3.17.14        | "                  |"   | "       | "     | " | "    | " |    |
-|uhal            | 2.8.1          | "                  |"   | "   | "   | "   | "        |" | "    |
+|                | Current        | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9  |NFDT_DEV_241216_A9 | NFDT_DEV_241230_A9 | NFDT_DEV_250104_A9 | NFDT_DEV_250109_A9 | NFDT_DEV_250115_A9 |  Preferred (no checksum)  | Latest from checksum |
+|----------------|----------------|--------------------|---------------------|---------------------|-------------------------|---------------------|----|---|----|---|
+|abseil-cpp      | 20240116.2     | "                  | "                     | "            | "   | " | "  | " | "  | 20240722.0 |
+|boost           | 1.77.0         | 1.85.0             | "     | "               | "      | "    | "       | "  | " |1_87_0_b1 |
+|cetlib          | 3.18.01        | "                  | "      | "              | "     | "   | "         | "  |"         | " |
+|cli11           | 2.3.2          | "                  | "    | "                | "    | "   | "         | "  | "   |2.4.2     |
+|cmake           | 3.26.3         | "                  | "   | "       | "    | "   | " | "  | 3.27.9               |3.31.1    |    
+|cppzmq          | 4.8.1          | 4.10.0             | "      | "        | "      | "       | "  | "           |"           | " |
+|cyrus-sasl      | 2.1.27         | X                  | X       | X             |X            | X        | 2.1.28 | "           | " | " |
+|dpdk            | 22.11          | "                  | "          | "    | "    | "  | " | " | 23.03                |"             |
+|felix-software  | dunedaq-v4.2.0 | "                  | fddaq-v5.3.0       | "     | "      | "  | "  | "     |"              |" |
+|fmt*             | 8.1.1          | 10.2.1             |"                     | "        | 8.1.1 | " | " | " | 10.2.1            |11.0.2         |
+|folly*           | 2021.12.13.00  | "                  | 2024.12.02.00        | " | " | " | " | " | 2021.05.24.00        |2024.12.02.00   |
+|gcc             | 12.1.0         | "                  | 13.2.0           | "    | "   | "    | " | "   | "    |     |
+|gdb             | 13.1           | "                  |14.1                 |  " | "  | " | " | " | " |   |
+|grpc            | 1.65.1         | "                  |"                    | " | " |  " | " | " | " |       |
+|highfive        | 2.7.1          | "                  | " | " | " | 2.9.0   | "     | "  | "      |3.0.0-beta1   |
+|intel-tbb       | 2020.3         | "                  |2021.9.0   |"   | "  | "  | " | " | " |2022.0.0     |
+|krb5            | 1.19.2         | X                  |X             | X    | X  | X | 1.20.1 | X | 1.20.1    | 1.21.3 |
+|librdkafka      | 1.7.0          | "                | "  | " | " | " | 2.2.0   | "       | "      |2.6.1  |
+|msgpack-c       | 3.3.0          | "                  |"   | " | "   | " | "  | "   | "       |7.0.0   |
+|ninja           | 1.10.0         | "                  | 1.11.1? |1.10.0  | "  | " | " | "         |        | |
+|nlohmann-json   | 3.9.0          | 3.11.2             |"      | " | "     | " | " | "  | "    |3.11.3   |
+|numactl         | 2.0.14         | "                  |"  | "   | " | "    | "  | "    | "    |   |
+|openssh*         | 8.7p1          | X              |X    | X    | X | X   | 9.7p1| X | 9.7p1        | 9.9p1   |
+|openssl         | 1.1.1t         | "             |" | " | " | " | " |  X | 3.1.0                |     |
+|pistache*        | dunedaq-v2.8.0 | "                  |fddaq-v5.3.0 | dunedaq-v2.8.0* | fddaq-v5.3.0* | "  | " | "    | "              |"     |
+|pkgconf         | 2.2.0          | "                  |"  | "      | "   | "  | "  | "   | "  |   2.3.0    |
+|protobuf        | 4.24.4         | "           | "       |"   | "   | "     | "    | " | "    |29.0    |
+|pugixml         | 1.12.1         | "    | "              |" | " | " | " | " | 1.13                 |        |
+|py-moo          | 0.6.7          | "           | "       |"   | "   | " | "   | "   | "       |"       |
+|py-pybind11     | 2.6.2          | 2.12.0             |"   | " | "      | "    | "  | " | "    |2.13.6  |
+|python*          | 3.10.10        | "                 | " |"      | "     | " | "  | " | 3.11.7 |   |
+|qt              | 5.15.12        | "                  |"    | "    | " | " | " | "  | "       |    |
+|trace           | 3.17.14        | "                  |"   | "       | "     | " | "  | "  | " |    |
+|uhal            | 2.8.1          | "                  |"   | "   | "   | "   | "     | "   |" | "    |
  
 _n.b. Pistache version `dunedaq-v2.8.0` between `NFDT_DEV_241129_A9` and `NFDT_DEV_241216_A9` had a patch added so it would build in gcc 13.2.0. Perhaps a bit confusingly, for `NFDT_DEV_241230_A9` this patched `dunedaq-v2.8.0` got rechristened `fddaq-v5.3.0`. I made this decision in order to be consistent with my treatment of `felix-software`, where I'd already bumped the version due to a simple `gcc 13.2.0` compatibility patch._ 
 
@@ -55,37 +55,37 @@ _n.b. For externals v2.2, `openssh` is a build-only dependency in one or two loc
 
 # Python packages
 
-| |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | NFDT_DEV_241216_A9 | NFDT_DEV_241230_A9 | NFDT_DEV_250104_A9 | NFDT_DEV_250109_A9 |Latest |
-|--|----------|---|--|---|--|---|---|---|
-|anytree   |2.8.0 | 2.12.1 | " | " | " | " | X |  |
-|click     |8.1.7 | " | " | " |" | " | " | " |
-|click-didyoumean | 0.3.0 | 0.3.1 | " | " |" | " | " | " |
-|click-shell | 2.1 | " | " | " |" | " | " | " |
-|colorama | 0.4.4 | 0.4.6 | " | " |" | " | " | " |
-|deepdiff | 6.3.1 | 8.0.1 | " | " |" | " | X |  |
-|Flask | 2.1.1 | 3.1.0 | " | " |" | " | " | " |
-|Flask-Cors| 3.0.10 | 5.0.0 | " | " |" | " | X |  |
-|Flask-Caching| X | 2.3.0 | " | " |" | " | " | " |
-|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " | " |" | " | " | " |
-|Flask-RESTful| 0.3.9 | 0.3.10 | " | " |" | " | " | " |
-|Flask-SQLAlchemy| X | 3.1.1 | " | " |" | " | " | " |
-|graphviz| 0.16 | 0.20.3 | " | " |" | " | X | |
-|gunicorn | 20.1.0 | 23.0.0 | " | " | " | " | " | " |
-|h5py| 3.7.0 | 3.12.1 | " | " |" | " | " | " |
-|httpx| 0.23.3 | 0.27.2 | " |" | " | " | " | 0.28.0 | 
-|kubernetes| 23.6.0 | 31.0.0 | " | " | " |" | " | " |
-|matplotlib| X | 3.9.2 | " |" | " | " | " | 3.9.3 |
-|numpy | 1.24 | 2.1.3 | " | " |" | " | " | " |
-|pandas| X | 2.2.3 | " | " |" | " | " | " |
-|pexpect| 4.8.0 | 4.9.0 | " | " |" | " | " | " |
-|psutil| 5.9.0 | 6.1.0 | " | " |" | " | " | " |
-|py| 1.10.0 | 1.11.0 | " | " |" | " | " |
-|pytest| 8.3.3 | " | " | " | " | " | " | 8.3.4 | 
-|python-ipmi| 0.5.1 | 0.5.7 | " | " | " | " |" | " |
-|rsa| 4.8 | 4.9 | " | " |" | " | " | " |
-|sh| 1.14.1 | 2.1.0 | " | " |" | " | " | " |
-|textual| 0.83.0 | 0.87.1 | " |" | " | " | " | 0.88.1 |
-|transitions| 0.8.10 | 0.9.2 | " | " |" | " | " | " |
+| |current | NFDT_DEV_241129_A9 | NFDT_DEV_241214_A9 | NFDT_DEV_241216_A9 | NFDT_DEV_241230_A9 | NFDT_DEV_250104_A9 | NFDT_DEV_250109_A9 | NFDT_DEV_250115_A9 | Latest |
+|--|----------|---|--|---|--|---|---|---|--|
+|anytree   |2.8.0 | 2.12.1 | " | " | " | " | X | X |  |
+|click     |8.1.7 | " | " | " |" | " | " | " | " |
+|click-didyoumean | 0.3.0 | 0.3.1 | " | " |" | " | " | " | " |
+|click-shell | 2.1 | " | " | " |" | " | " | " | " |
+|colorama | 0.4.4 | 0.4.6 | " | " |" | " | " | " | " |
+|deepdiff | 6.3.1 | 8.0.1 | " | " |" | " | X | X |  |
+|Flask | 2.1.1 | 3.1.0 | " | " |" | " | " | " | " |
+|Flask-Cors| 3.0.10 | 5.0.0 | " | " |" | " | X | X | |
+|Flask-Caching| X | 2.3.0 | " | " |" | " | " | " | " |
+|Flask-HTTPAuth| 4.6.0 | 4.8.0 | " | " |" | " | " | " | " |
+|Flask-RESTful| 0.3.9 | 0.3.10 | " | " |" | " | " | " | " |
+|Flask-SQLAlchemy| X | 3.1.1 | " | " |" | " | " | " | " |
+|graphviz| 0.16 | 0.20.3 | " | " |" | " | X | X | |
+|gunicorn | 20.1.0 | 23.0.0 | " | " | " | " | " | " | " |
+|h5py| 3.7.0 | 3.12.1 | " | " |" | " | " | " | " |
+|httpx| 0.23.3 | 0.27.2 | " |" | " | " | " | " | 0.28.0 | 
+|kubernetes| 23.6.0 | 31.0.0 | " | " | " |" | " | " | " |
+|matplotlib| X | 3.9.2 | " |" | " | " | " | " | 3.9.3 |
+|numpy | 1.24 | 2.1.3 | " | " |" | " | " | " | " |
+|pandas| X | 2.2.3 | " | " |" | " | " | " | " |
+|pexpect| 4.8.0 | 4.9.0 | " | " |" | " | " | " | " |
+|psutil| 5.9.0 | 6.1.0 | " | " |" | " | " | " | " |
+|py| 1.10.0 | 1.11.0 | " | " |" | " | " | " |
+|pytest| 8.3.3 | " | " | " | " | " | " | " | 8.3.4 | 
+|python-ipmi| 0.5.1 | 0.5.7 | " | " | " | " | " | " | " |
+|rsa| 4.8 | 4.9 | " | " |" | " | " | " | " |
+|sh| 1.14.1 | 2.1.0 | " | " |" | " | " | " | " |
+|textual| 0.83.0 | 0.87.1 | " |" | " | " | " | " | 0.88.1 |
+|transitions| 0.8.10 | 0.9.2 | " | " |" | " | " | " | " |
 
 # Notes on vendored `package.py`s
 
@@ -349,6 +349,12 @@ This test nightly uses what I consider to be the final version of externals v2.2
 
 This test nightly's build can be found [here](https://github.com/DUNE-DAQ/daq-release/actions/runs/12700108869) and its integration tests [here](https://github.com/DUNE-DAQ/daq-release/actions/runs/12700984671).
 
+## NFDT_DEV_250115_A9
+
+Two changes after some discussion with Alessandro. One is that `librdkafka` now depends on `cyrus-sasl` rather than `krb5`; this is because what its `CMakeFile.txt` directly needs is the SASL ("Simple Authentication and Security Layer") package, not `krb5`. The other is that on his request I've stripped out `openssh`, `krb5`, and `openssl`; note that stripping out `openssl` [required a bit of work](https://github.com/DUNE-DAQ/daq-release/commit/fd7511f1acb38188cf5e1b4274adf8db596f689c).
+
+The test nightly's build can be found [here](https://github.com/DUNE-DAQ/daq-release/actions/runs/12792071928) and its integration tests [here](https://github.com/DUNE-DAQ/daq-release/actions/runs/12793963577). 
+
 # A very high-level overview of externals v2.2
 
 - `NFDT_DEV_250111_DEV` contains the latest-greatest externals v2.2; I feel that it's ready for general use
@@ -359,5 +365,6 @@ This test nightly's build can be found [here](https://github.com/DUNE-DAQ/daq-re
 - A few packages needed (trivial) patches to build against `gcc` `13.2.0`; this usually involved adding `<cstdint>` where they'd been missing. So `pistache` and `felix-software` versions `fddaq-v5.3.0` are simply their previous versions, but with these patches added
 - One phenemenon to be aware of is that as package versions are bumped, they tend to add new messages (info, warning, or error). Details on how I handled this can be found in the test-nightly-specific notes above
 - A few of the DUNE DAQ repos needed very minor changes. All of them involved adding the header I mentioned above (`<cstdint>`), except for `daq-cmake` (needed to add a preprocessor definition to get `folly` to link correctly) and `cmdlib` (needed to modernize the way it referred to `intel-tbb` in its `CMakeLists.txt`). These changes are all on branches called `johnfreeman/build_against_externals_v2.2`.
-- Processes from releases built with `gcc` `13.2.0` result in `Illegal Instruction` errors on `protodune-daq01.fnal.gov`. However, that computer uses processors which were released in 2012, and the code runs fine on computers which chips made in the last decade such as `np04`, `lxplus`, `daq.fnal.gov`, so I'm not too concerned. 
+- Processes from releases built with `gcc` `13.2.0` result in `Illegal Instruction` errors on `protodune-daq01.fnal.gov`. However, that computer uses processors which were released in 2012, and the code runs fine on computers which chips made in the last decade such as `np04`, `lxplus`, `daq.fnal.gov`, so I'm not too concerned.
+- `openssh`, `krb5` and `openssl` were all removed as Spack packages; the system versions of the packages will now be used.  
 
