@@ -1,22 +1,26 @@
-# Status, Feb-20-2025
+# Overview of installing from a cache
 
-`johnfreeman/issue426_relocatable_installation` branch, commit `af39c21707a916d4c3df7abf5cd17079b4ac6cc7` 
+On the `johnfreeman/issue426_relocatable_installation` branch, commit `0a8e92dd19cc46ff9156cc9ad1b51956ccc9a7ca`
 
-Currently, you can create a Spack buildcache file containing `fddaq` and its dependencies by source-ing `./scripts/spack/packages_in_mirror.sh`. However, there are a couple of boundary conditions:
-1) You need to be in a work area set up with the `-s` option having been passed to `dbt-create`
-2) With the environment set up (`source ./env.sh`)
-3) And with Spack knowing about a [GPG key](https://www.gnupg.org/).
+Four scripts in a `scripts/caching/` subdirectory, with fairly self-explanatory names:
+1. `cache_external_packages.sh`: Put the external packages (`gcc`, `boost`, etc.) in a Spack buildcache
+1. `cache_dunedaq_packages.sh`: Put the DUNE DAQ packages from a given nightly (`fddaq`, `coredaq` and `dbe`) in a Spack buildcache
+1. `install_externals_from_cache.sh`: `spack install` the external packages from a Spack buildcache
+1. `install_dunedaq_from_cache.sh`: `spack install` the DUNE DAQ packages from a Spack buildcache
 
-(3) is used as a way to ensure that when you `spack install` using binaries from a mirror, that checking is done to ensure you're downloading what you think you're downloading. To set this up in your work area, you'd do something like:
-```
-spack gpg init
-spack gpg create <username> <user email>
-```
-Unfortunately, while this works in containers based on `ghcr.io/dune-daq/alma9-slim-externals:v2.2` and this works on `protodune-daq01.fnal.gov`, if you try it on `daq.fnal.gov`, you'll get this:
-```
-gpg: agent_genkey failed: No such file or directory
-gpg: key generation failed: No such file or directory
-==> Error: Command exited with status 2:
-'/usr/bin/gpg2' '--gen-key' '--batch'
-```
-It's not clear why. 
+## `cache_external_packages.sh`
+
+Generally, this would be run by a member of Software Coordination, using a container on `daq.fnal.gov` as described in the comment at the top of the script. It would be run only occasionally, e.g. in the event that the externals our nightly was based on changed. It takes about 10 minutes to run on `daq.fnal.gov` and creates a Spack buildcache of about 2 GB. Note that you want to take the externals you put in the buildcache from an installation _which includes build-only dependencies_; this is because if build-only dependencies aren't put in the buildcache, then when you try to install packages from the buildcache the missing build-only dependencies will be built from source, slowing things down. It's an open question how end users will get their hands on such a buildcache once Software Coordination's created it. 
+
+## `cache_dunedaq_packages.sh`
+
+Ultimately this would likely be typically run as part of a nightly workflow. You give it the name of the nightly workflow whose DUNE DAQ packages you want in a cache (e.g., `NFD_DEV_250228`) and the name of the new buildcache directory where you want to store the DUNE DAQ packages. 
+
+## `install_externals_from_cache.sh`
+
+One imagines that this script would be run by an end user who wanted a relocatable installation, but probably only once or at most a few times; once you have the externals, you have the externals. Pass it the name of the directory where you want the externals `spack install`ed and the name of the Spack buildcache directory where the externals have been stored. 
+
+## `install_dunedaq_from_cache.sh`
+
+This is a script an end user would run whenever they wanted to install DUNE DAQ packages from a particular nightly. It has the most complex signature of the four scripts since it needs to know both about the externals and the nightlies: where the externals are installed, where to install the DUNE DAQ packages, where the DUNE DAQ cache directory is and what the name of the nightly is. 
+
