@@ -24,3 +24,12 @@ One imagines that this script would be run by an end user who wanted a relocatab
 
 This is a script an end user would run whenever they wanted to install DUNE DAQ packages from a particular nightly. It has the most complex signature of the four scripts since it needs to know both about the externals and the nightlies: where the externals are installed, where to install the DUNE DAQ packages, where the DUNE DAQ cache directory is and what the name of the nightly is. This takes about 7-8 minutes to run. 
 
+## Using your DUNE DAQ installation
+
+Say that you've run `install_dunedaq_from_cache.sh` and you passed the script `$HOME/NFD_DEV_250228_A9_dunedaq_packages` as the directory where you wanted to install the DUNE DAQ packages. To use it, you can do the following:
+```
+git clone https://github.com/DUNE-DAQ/daq-buildtools -b johnfreeman/daq-release_issue426_relocatable_installation
+source ./daq-buildtools/env.sh
+dbt-create -r  $HOME/NFD_DEV_250228_A9_dunedaq_packages -n NFD_DEV_250228_A9 <your new workarea>
+```
+...and now you can use `<your new workarea>` as you would any other work area. The difference, transparent to the user, is that the Spack-installed packages are all locally installed from Spack buildcaches, and not on cvmfs. 
