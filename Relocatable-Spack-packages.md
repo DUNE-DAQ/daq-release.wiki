@@ -14,13 +14,13 @@ Generally, this would be run by a member of Software Coordination, using a conta
 
 ## `cache_dunedaq_packages.sh`
 
-Ultimately this would likely be typically run as part of a nightly workflow. You give it the name of the nightly workflow whose DUNE DAQ packages you want in a cache (e.g., `NFD_DEV_250228`) and the name of the new buildcache directory where you want to store the DUNE DAQ packages. 
+Ultimately this would likely be typically run as part of a nightly workflow. You give it the name of the nightly workflow whose DUNE DAQ packages you want in a cache (e.g., `NFD_DEV_250228`) and the name of the new buildcache directory where you want to store the DUNE DAQ packages. On `daq.fnal.gov` it takes about 25 minutes to run, by far the slowest of the four scripts. 
 
 ## `install_externals_from_cache.sh`
 
-One imagines that this script would be run by an end user who wanted a relocatable installation, but probably only once or at most a few times; once you have the externals, you have the externals. Pass it the name of the directory where you want the externals `spack install`ed and the name of the Spack buildcache directory where the externals have been stored. 
+One imagines that this script would be run by an end user who wanted a relocatable installation, but probably only once or at most a few times; once you have the externals, you have the externals. Pass it the name of the directory where you want the externals `spack install`ed and the name of the Spack buildcache directory where the externals have been stored. It only takes 3-4 minutes to run on `daq.fnal.gov`. 
 
 ## `install_dunedaq_from_cache.sh`
 
-This is a script an end user would run whenever they wanted to install DUNE DAQ packages from a particular nightly. It has the most complex signature of the four scripts since it needs to know both about the externals and the nightlies: where the externals are installed, where to install the DUNE DAQ packages, where the DUNE DAQ cache directory is and what the name of the nightly is. 
+This is a script an end user would run whenever they wanted to install DUNE DAQ packages from a particular nightly. It has the most complex signature of the four scripts since it needs to know both about the externals and the nightlies: where the externals are installed, where to install the DUNE DAQ packages, where the DUNE DAQ cache directory is and what the name of the nightly is. This takes about 7-8 minutes to run. 
 
