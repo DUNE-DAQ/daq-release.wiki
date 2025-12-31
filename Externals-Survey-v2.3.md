@@ -43,6 +43,11 @@ _TABLE UNDER CONSTRUCTION_
 |trace| 3.17.14 | " |
 |uhal| 2.8.1 | " |
 
+# Notes on EXTFD_DEV_251230_A9
 
+* I originally tried gcc 15.2.0, but `folly` `2025.11.24.00` doesn't compile under it due to its stricter rules about template resolution. The particular offending code is some container dating from 2020; if this doesn't get resolved in the next couple of months I'll consider filing an Issue for `folly`.
+* I used Python `v3.11.x` rather than Python `v3.12.x` since `uhal` `v2.8.1` can't build under `v3.12.x`
+* I needed to engage in extensive vendoring of packages thanks to the newer CMake complaining about excessively low version values in `cmake_minimum_version` calls which I needed to fix by patching these calls in package `CMakeLists.txt` files. In particular, for `felix-software`, I simply specified that it should continue using the "classic" CMake `v3.26.3`. 
+* While there are new warnings which need to be addressed, I've confirmed that the integration tests work (https://github.com/DUNE-DAQ/daq-release/actions/runs/20608194141) and that it's possible to do things like build packages, run the sanitizer, etc. 
 
 
