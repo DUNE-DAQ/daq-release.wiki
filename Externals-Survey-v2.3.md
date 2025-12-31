@@ -14,4 +14,34 @@ _TABLE UNDER CONSTRUCTION_
 |cmake | 3.26.3 |
 |cppzmq| 4.10.0 |
 |cyrus-sasl| 2.1.28 |
+|dpdk| 22.11 |
+|felix-software| fddaq-v5.3.0 |
+|fmt| 8.1.1 |
+|folly| 2024.12.02.00 |
+|gcc| 13.2.0 |
+|gdb| 14.1 |
+|grpc| 1.65.1 |
+|highfive| 2.9.0 |
+|intel-tbb| 2021.9.0 |
+|krb5| 1.20.1 |
+|librdkafka| 2.2.0 |
+|msgpack-c| 3.3.0 |
+|ninja| 1.10.0 |
+|nlohmann-json| 3.11.2 |
+|numactl| 2.0.14 |
+|openssh| 9.7p1 |
+|openssl| 1.1.1t |
+|pistache| fddaq-v5.3.0 |
+|pkgconf| 2.2.0 |
+|protobuf| 4.24.4 |
+|pugixml| 1.12.1 |
+|py-anyconfig| 0.9.11 |
+|py-moo| 0.6.7 |
+|py-pybind11| 2.12.0 |
+|python| 3.10.10 |
+|qt| 5.15.12 |
+|trace| 3.17.14 |
+|uhal| 2.8.1 |
+
+
 
