@@ -50,4 +50,10 @@
 * I needed to engage in extensive vendoring of packages thanks to the newer CMake complaining about excessively low version values in `cmake_minimum_version` calls which I needed to fix by patching these calls in package `CMakeLists.txt` files. In particular, for `felix-software`, I simply specified that it should continue using the "classic" CMake `v3.26.3`. 
 * While there are new warnings which need to be addressed, I've confirmed that the integration tests work (https://github.com/DUNE-DAQ/daq-release/actions/runs/20608194141) and that it's possible to do things like build packages, run the sanitizer, etc. 
 
+# Notes on EXTFD_DEV_260102_A9
 
+The big change here is that I bumped Python from `v3.11.14` to `v3.12.12`. This required:
+* Bumping to a more modern `uhal`, and then having to add a patch on top of it. The version bump hopefully won't be a problem; it's a minor, rather than major, version bump, [plus the release notes](https://ipbus.web.cern.ch/doc/user/html/software/releases/v2_8.html) look pretty innocuous.
+* Vendoring `glib`, since the latest version available in the `builtin` for Spack 0.22.0 only works through Python 3.11.x
+
+While this stack builds fine, note that [all the integration tests rapidly failed](https://github.com/DUNE-DAQ/daq-release/actions/runs/20663788233). The error message everywhere is `ModuleNotFoundError: No module named 'kafka.vendor.six.moves'`, which can hopefully be solved by bumping the version of the `kafka` Python package or making some changes to our own codebase. This underscores that through `EXTFD_DEV_260102_A9` I've only worked with the Spack-installed packages and haven't yet worked with the Python packages in our `.venv`. 
