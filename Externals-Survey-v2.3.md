@@ -20,6 +20,7 @@ _TABLE UNDER CONSTRUCTION_
 |folly| 2024.12.02.00 | 2025.11.24.00 |
 |gcc| 13.2.0 | 14.3.0 |
 |gdb| 14.1 | 16.2 |
+|glib| 2.78.3 | " |
 |grpc| 1.65.1 | " |
 |highfive| 2.9.0 | " |
 |intel-tbb| 2021.9.0 | " |
