@@ -70,4 +70,11 @@ Subjecting this build to further tests, there's really only one showstopper, tho
 (and a few other similar ones). Of course, as is implied by the very existence of `EXTFD_DEV_260103_A9` on CVMFS, `erskafka` and `kafkaopmon` built fine as part of the nightly workflow. 
 
 Concerning the warnings, I see the following:
+## CMP0116 future deprecation
+```
+CMake Deprecation Warning at CMakeLists.txt:2 (cmake_minimum_required):
+  The OLD behavior for policy CMP0116 will be removed from a future version
+  of CMake.
+```
+Basically, at some point in the past, the default behavior of `add_custom_command` when called with a `DEPFILE` argument was changed. This is covered via the following description of policy 116, https://cmake.org/cmake/help/latest/policy/CMP0116.html. Thanks to https://github.com/DUNE-DAQ/daq-buildtools/issues/194, from a couple years ago `dbt-build` is told to use the old behavior, but now CMake is informing us that someday in later versions we won't even have this option. The only place in the code where `DEPFILE` is used with `add_custom_command` is in `moo.cmake`; since we may just get rid of moo before _again_ bumping CMake at some point in the future, I don't want to burn too many cycles on this, but it may be a simple fix.
 
