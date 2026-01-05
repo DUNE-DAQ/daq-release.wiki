@@ -81,3 +81,25 @@ CMake Deprecation Warning at CMakeLists.txt:2 (cmake_minimum_required):
 ```
 Basically, at some point in the past, the default behavior of `add_custom_command` when called with a `DEPFILE` argument was changed. This is covered via the following description of policy 116, https://cmake.org/cmake/help/latest/policy/CMP0116.html. Thanks to https://github.com/DUNE-DAQ/daq-buildtools/issues/194, from a couple years ago `dbt-build` is told to use the old behavior, but now CMake is informing us that someday in later versions we won't even have this option. The only place in the code where `DEPFILE` is used with `add_custom_command` is in `moo.cmake`; since we may just get rid of moo before _again_ bumping CMake at some point in the future, I don't want to burn too many cycles on this, but it may be a simple fix.
 
+## Various warnings about how `find_package` is called
+Two things that jump out are, when I run `dbt-build` CMake tells me that I may need to set a couple of policies to `OLD` if I want to retain the same behavior when calling `find_package` in a couple of places. One that stands out is our code calling `find_package` on Boost (apparently, arguments are now supposed to be all upper case) and then how `pybind11` is calling `find_package` on Python. Some combination of (1) CMake policy setting, (2) patches and/or version bumps (for externals, like `py-pybind11`), and (3) updating how we call `find_package` in our DUNE-DAQ `CMakeLists.txt` files should handle this.
+
+## `zope.*` warnings when regression tests are run
+
+This doesn't register as an error when we run our regression tests, as you can see when I pointed out that all regression tests passed for `EXTFD_DEV_260103_A9`. But you do see this at the bottom:
+```
+ /cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.3/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-14.3.0/py-setuptools-69.2.0-wkcey76wtdjken3ted5uz53plpoe2vue/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('zope')`.
+```
+Basically, newer versions of Python deal with namespaces differently, and Python `3.12.12` is complaining about how `zope.*` packages are handled. `zope.interface` and `zope.event` are needed by `gevent`, which in turn is needed by `connectivityserver`; solving this may just involve bumping to a newer version of `gevent` (recall that almost all our Python packages in our virtual environment aside from `kafka-python` are as-of-yet unchanged from their externals v2.2 versions)
+
+## Complaints about python code in `dbt-build --lint`
+Basically, linting proceeds fine, but there are complaints from Python 3.12.12 to this effect:
+```
+/home/nfs/jcfree/EXTFD_DEV_260103_A9/styleguide/cpplint/dunecpplint.py:202: SyntaxWarning: invalid escape sequence '\.'
+  exclude_files=.*\.cc
+/home/nfs/jcfree/EXTFD_DEV_260103_A9/styleguide/cpplint/dunecpplint.py:1134: SyntaxWarning: invalid escape sequence '\D'                              
+  "C:\Documents and Settings\..." or "/home/username/..." in them and thus
+/home/nfs/jcfree/EXTFD_DEV_260103_A9/styleguide/cpplint/dunecpplint.py:57: DeprecationWarning: module 'sre_compile' is deprecated
+  import sre_compile
+```
+It's not top of my priority list, but I'll put in a PR for this before releasing externals v2.3 to the general public. 
