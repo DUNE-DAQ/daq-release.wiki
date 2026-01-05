@@ -62,3 +62,12 @@ Also, a technical point about the build of `EXTFD_DEV_260102_A9`: In `felix-soft
 
 # Notes on EXTFD_DEV_260103_A9
 This is identical to `EXTFD_DEV_260102_A9`, with one exception: I bumped the version of `kafka-python` from `2.0.2` to `2.3.0`, and that has [fixed the integration tests](https://github.com/DUNE-DAQ/daq-release/actions/runs/20679139585).
+
+Subjecting this build to further tests, there's really only one showstopper, though there are plenty of annoying warnings that the bump to newer CMake and Python result in. More on the warnings in a moment; the showstopper is that, if you try to build a repo which depends on `RdKafka` in a work area (in practice, `erskafka` and `kafkaopmon`), you get an error:
+```
+/cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.3/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-11.4.1/binutils-2.42-7o72ksi4dkzlabij67uk3bmzouupx4mh/bin/ld: /cvmfs/dunedaq.opensciencegrid.org/spack/externals/ext-v2.3/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-14.3.0/librdkafka-2.2.0-ty4camxalo32kc5jhqliifqn2yty7cjr/lib64/librdkafka.so.1: undefined reference to `sasl_client_new@SASL2_4.0
+```
+(and a few other similar ones). Of course, as is implied by the very existence of `EXTFD_DEV_260103_A9` on CVMFS, `erskafka` and `kafkaopmon` built fine as part of the nightly workflow. 
+
+Concerning the warnings, I see the following:
+
