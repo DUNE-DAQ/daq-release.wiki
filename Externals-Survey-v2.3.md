@@ -4,44 +4,44 @@
 * `EXTFD_DEV_<YYMMDD>_A9`: what's in the still-in-development ext-v2.3 and used by that particular test build
 
 
-|                | Current        | EXTFD_DEV_251230_A9 | EXTFD_DEV_260102_A9 | EXTFD_DEV_260103_A9 |
-|----------------|----------------|----------------|-----|------|
-|abseil-cpp     |20240116.2      | " | " | " |
-|boost | 1.85.0 | " | " | " |
-|cetlib | 3.18.01 | " | " | " |
-|cli11 | 2.3.2 | " | " | " |
-|cmake | 3.26.3 | 4.1.2 | " | " |
-|cppzmq| 4.10.0 | " | " | " |
-|cyrus-sasl| 2.1.28 | fddaq-v5.6.0 | " | " |
-|dpdk| 22.11 | " | " | " |
-|felix-software| fddaq-v5.3.0 | " | " | " |
-|fmt| 8.1.1 | " | " | " |
-|folly| 2024.12.02.00 | 2025.11.24.00 | " | " |
-|gcc| 13.2.0 | 14.3.0 | " | " |
-|gdb| 14.1 | 16.2 | " | " |
-|glib| 2.78.3 | " | 2.80.5 | " |
-|grpc| 1.65.1 | " | " | " |
-|highfive| 2.9.0 | " | " | " |
-|intel-tbb| 2021.9.0 | " | " | " |
-|krb5| 1.20.1 | 1.21.3 | " | " |
-|librdkafka| 2.2.0 | " | " | " |
-|msgpack-c| 3.3.0 | " | " | " |
-|ninja| 1.10.0 | " | " | " |
-|nlohmann-json| 3.11.2 | 3.12.0 | " | " |
-|numactl| 2.0.14 | " | " | " |
-|openssh| 9.7p1 | " | " | " |
-|openssl| 1.1.1t | " | " | " |
-|pistache| fddaq-v5.3.0 | fddaq-v5.6.0 | " | " |
-|pkgconf| 2.2.0 | " | " | " |
-|protobuf| 4.24.4 | " | " | " |
-|pugixml| 1.12.1 | " | " | " |
-|py-anyconfig| 0.9.11 | 0.14.0 | " | " |
-|py-moo| 0.6.7 | " | " | " |
-|py-pybind11| 2.12.0 | " | " | " |
-|python| 3.10.10 | 3.11.14 | 3.12.12 | " |
-|qt| 5.15.12 | " | " | " |
-|trace| 3.17.14 | " | " | " |
-|uhal| 2.8.1 | " | 2.8.18 | " |
+|                | Current        | EXTFD_DEV_251230_A9 | EXTFD_DEV_260102_A9 | EXTFD_DEV_260103_A9 | EXTFD_DEV_260107_A9 |
+|----------------|----------------|----------------|-----|------|---|
+|abseil-cpp     |20240116.2      | " | " | " | " |
+|boost | 1.85.0 | " | " | " | " |
+|cetlib | 3.18.01 | " | " | " | " |
+|cli11 | 2.3.2 | " | " | " | " |
+|cmake | 3.26.3 | 4.1.2 | " | " | " |
+|cppzmq| 4.10.0 | " | " | " | " |
+|cyrus-sasl| 2.1.28 | fddaq-v5.6.0 | " | " | 2.1.28* |
+|dpdk| 22.11 | " | " | " | " |
+|felix-software| fddaq-v5.3.0 | " | " | " | " |
+|fmt| 8.1.1 | " | " | " | " |
+|folly| 2024.12.02.00 | 2025.11.24.00 | " | " | " |
+|gcc| 13.2.0 | 14.3.0 | " | " | " |
+|gdb| 14.1 | 16.2 | " | " | " |
+|glib| 2.78.3 | " | 2.80.5 | " | " |
+|grpc| 1.65.1 | " | " | " | " |
+|highfive| 2.9.0 | " | " | " | " |
+|intel-tbb| 2021.9.0 | " | " | " | " |
+|krb5| 1.20.1 | 1.21.3 | " | " | X* |
+|librdkafka| 2.2.0 | " | " | " | "* |
+|msgpack-c| 3.3.0 | " | " | " | " |
+|ninja| 1.10.0 | " | " | " | " |
+|nlohmann-json| 3.11.2 | 3.12.0 | " | " | " |
+|numactl| 2.0.14 | " | " | " | " |
+|openssh| 9.7p1 | " | " | " | X* |
+|openssl| 1.1.1t | " | " | " | X* |
+|pistache| fddaq-v5.3.0 | fddaq-v5.6.0 | " | " | " |
+|pkgconf| 2.2.0 | " | " | " | " |
+|protobuf| 4.24.4 | " | " | " | " |
+|pugixml| 1.12.1 | " | " | " | " |
+|py-anyconfig| 0.9.11 | 0.14.0 | " | " | " |
+|py-moo| 0.6.7 | " | " | " | " |
+|py-pybind11| 2.12.0 | " | " | " | " |
+|python| 3.10.10 | 3.11.14 | 3.12.12 | " | " |
+|qt| 5.15.12 | " | " | " | " |
+|trace| 3.17.14 | " | " | " | " |
+|uhal| 2.8.1 | " | 2.8.18 | " | " |
 
 # Notes on EXTFD_DEV_251230_A9
 
@@ -103,3 +103,9 @@ Basically, linting proceeds fine, but there are complaints from Python 3.12.12 t
   import sre_compile
 ```
 It's not top of my priority list, but I'll put in a PR for this before releasing externals v2.3 to the general public. 
+
+# Notes on EXTFD_DEV_260107_A9
+
+The big change here is that the RdKafka error I mentioned in `EXTFD_DEV_260103_A9` is solved. Basically, it was having trouble finding the shared object library provided by `cyrus-sasl`, and I solved this simply by dropping `cyrus-sasl` back to its original version, 2.1.28. Note that in order to do so I had to add a patch which added an `#include` of `time.h`; while older versions of gcc were OK with this, gcc 14.3.0 complained. 
+
+Another change is that CMake 4.1.2 was being built with `openssh` as a Spack dependency; I updated its `package.py` to make it crystal clear to it that, if needed, it should use system `openssh`. `openssh`, `krb5` and `openssl` as Spack packages are now only temporarily installed as they are dependencies of the Spack `git` package, and since everywhere it's used the Spack `git` package is a build-only dependency, I can uninstall `openssh`, `krb5` and `openssl` before exporting the externals to `/cvmfs` or our externals image (e.g., `ghcr.io/dune-daq/alma9-slim-externals:v2.3W`). For these reasons I've given them `X`'s in the column for this test build in the spreadsheet at the top of this document. 
