@@ -4,44 +4,44 @@
 * `EXTFD_DEV_<YYMMDD>_A9`: what's in the still-in-development ext-v2.3 and used by that particular test build
 
 
-|                | Current        | EXTFD_DEV_251230_A9 | EXTFD_DEV_260102_A9 | EXTFD_DEV_260103_A9 | EXTFD_DEV_260107_A9 |
-|----------------|----------------|----------------|-----|------|---|
-|abseil-cpp     |20240116.2      | " | " | " | " |
-|boost | 1.85.0 | " | " | " | " |
-|cetlib | 3.18.01 | " | " | " | " |
-|cli11 | 2.3.2 | " | " | " | " |
-|cmake | 3.26.3 | 4.1.2 | " | " | " |
-|cppzmq| 4.10.0 | " | " | " | " |
-|cyrus-sasl| 2.1.28 | fddaq-v5.6.0 | " | " | 2.1.28* |
-|dpdk| 22.11 | " | " | " | " |
-|felix-software| fddaq-v5.3.0 | " | " | " | " |
-|fmt| 8.1.1 | " | " | " | " |
-|folly| 2024.12.02.00 | 2025.11.24.00 | " | " | " |
-|gcc| 13.2.0 | 14.3.0 | " | " | " |
-|gdb| 14.1 | 16.2 | " | " | " |
-|glib| 2.78.3 | " | 2.80.5 | " | " |
-|grpc| 1.65.1 | " | " | " | " |
-|highfive| 2.9.0 | " | " | " | " |
-|intel-tbb| 2021.9.0 | " | " | " | " |
-|krb5| 1.20.1 | 1.21.3 | " | " | X* |
-|librdkafka| 2.2.0 | " | " | " | "* |
-|msgpack-c| 3.3.0 | " | " | " | " |
-|ninja| 1.10.0 | " | " | " | " |
-|nlohmann-json| 3.11.2 | 3.12.0 | " | " | " |
-|numactl| 2.0.14 | " | " | " | " |
-|openssh| 9.7p1 | " | " | " | X* |
-|openssl| 1.1.1t | " | " | " | X* |
-|pistache| fddaq-v5.3.0 | fddaq-v5.6.0 | " | " | " |
-|pkgconf| 2.2.0 | " | " | " | " |
-|protobuf| 4.24.4 | " | " | " | " |
-|pugixml| 1.12.1 | " | " | " | " |
-|py-anyconfig| 0.9.11 | 0.14.0 | " | " | " |
-|py-moo| 0.6.7 | " | " | " | " |
-|py-pybind11| 2.12.0 | " | " | " | " |
-|python| 3.10.10 | 3.11.14 | 3.12.12 | " | " |
-|qt| 5.15.12 | " | " | " | " |
-|trace| 3.17.14 | " | " | " | " |
-|uhal| 2.8.1 | " | 2.8.18 | " | " |
+|                | Current        | EXTFD_DEV_251230_A9 | EXTFD_DEV_260102_A9 | EXTFD_DEV_260103_A9 | EXTFD_DEV_260107_A9 | EXTFD_DEV_260109_A9* |
+|----------------|----------------|----------------|-----|------|---|---|
+|abseil-cpp     |20240116.2      | " | " | " | " | " |
+|boost | 1.85.0 | " | " | " | " | " |
+|cetlib | 3.18.01 | " | " | " | " | " |
+|cli11 | 2.3.2 | " | " | " | " | " |
+|cmake | 3.26.3 | 4.1.2 | " | " | " | " |
+|cppzmq| 4.10.0 | " | " | " | " | " |
+|cyrus-sasl| 2.1.28 | fddaq-v5.6.0 | " | " | 2.1.28* | " |
+|dpdk| 22.11 | " | " | " | " | " |
+|felix-software| fddaq-v5.3.0 | " | " | " | " | " |
+|fmt| 8.1.1 | " | " | " | " | " |
+|folly| 2024.12.02.00 | 2025.11.24.00 | " | " | " | " |
+|gcc| 13.2.0 | 14.3.0 | " | " | " | " |
+|gdb| 14.1 | 16.2 | " | " | " | " |
+|glib| 2.78.3 | " | 2.80.5 | " | " | " |
+|grpc| 1.65.1 | " | " | " | " | " |
+|highfive| 2.9.0 | " | " | " | " | " |
+|intel-tbb| 2021.9.0 | " | " | " | " | " |
+|krb5| 1.20.1 | 1.21.3 | " | " | X* | " |
+|librdkafka| 2.2.0 | " | " | " | "* | " |
+|msgpack-c| 3.3.0 | " | " | " | " | " |
+|ninja| 1.10.0 | " | " | " | " | " |
+|nlohmann-json| 3.11.2 | 3.12.0 | " | " | " | " |
+|numactl| 2.0.14 | " | " | " | " | " |
+|openssh| 9.7p1 | " | " | " | X* | X |
+|openssl| 1.1.1t | " | " | " | X* | X |
+|pistache| fddaq-v5.3.0 | fddaq-v5.6.0 | " | " | " | " |
+|pkgconf| 2.2.0 | " | " | " | " | " |
+|protobuf| 4.24.4 | " | " | " | " | " |
+|pugixml| 1.12.1 | " | " | " | " | " |
+|py-anyconfig| 0.9.11 | 0.14.0 | " | " | " | " |
+|py-moo| 0.6.7 | " | " | " | " | " |
+|py-pybind11| 2.12.0 | " | " | " | " | " |
+|python| 3.10.10 | 3.11.14 | 3.12.12 | " | " | " |
+|qt| 5.15.12 | " | " | " | " | " |
+|trace| 3.17.14 | " | " | " | " | " |
+|uhal| 2.8.1 | " | 2.8.18 | " | " | " |
 
 # Notes on EXTFD_DEV_251230_A9
 
@@ -109,3 +109,57 @@ It's not top of my priority list, but I'll put in a PR for this before releasing
 The big change here is that the RdKafka error I mentioned in `EXTFD_DEV_260103_A9` is solved. Basically, it was having trouble finding the shared object library provided by `cyrus-sasl`, and I solved this simply by dropping `cyrus-sasl` back to its original version, 2.1.28. Note that in order to do so I had to add a patch which added an `#include` of `time.h`; while older versions of gcc were OK with this, gcc 14.3.0 complained. 
 
 Another change is that CMake 4.1.2 was being built with `openssh` as a Spack dependency; I updated its `package.py` to make it crystal clear to it that, if needed, it should use system `openssh`. `openssh`, `krb5` and `openssl` as Spack packages are now only temporarily installed as they are dependencies of the Spack `git` package, and since everywhere it's used the Spack `git` package is a build-only dependency, I can uninstall `openssh`, `krb5` and `openssl` before exporting the externals to `/cvmfs` or our externals image (e.g., `ghcr.io/dune-daq/alma9-slim-externals:v2.3W`). For these reasons I've given them `X`'s in the column for this test build in the spreadsheet at the top of this document. 
+
+# Notes on EXTFD_DEV_260109_A9
+
+For this iteration of the externals test build, the Python packages' versions were bumped. As you can see from the spreadsheet at the top of this document, as compared to `EXTFD_DEV_260107_A9`, all the Spack packages were the same version. The versions used in the bump were determined by applying `poetry install` in a directory with the `scripts/version_surveys/pyproject.toml` from the `abf9daa8594b26cd031a8eb4b9b3386fc61fdcdb` commit of the `johnfreeman/issue510_externals_v2.3` copied into it, and with Python v3.12.12 from Spack loaded. Notice that in general my policy was to let versions float upwards where possible, with a couple of exceptions (e.g., I didn't change the versions of `grpcio` and the other packages which I'd bumped back in the fall on CCM's request, https://github.com/DUNE-DAQ/daq-deliverables/issues/197). Notice also that I tended to just include directly-imported packages in the `pyproject.toml`, and that a few packages were dropped and a few were added, as befitting a year of Python codebase development. More details are given in the comment for commit `60742c7f76a423878755676f1a3125be17e33cb7`. A side-by-side comparison of these packages is:
+
+|                | Current        | 
+|------|-------|
+|click | 8.1.7 |
+|click-didyoumean | 0.3.1|
+|click-shell | 2.1|
+|colorama |0.4.6|
+|Flask |3.1.0|
+|Flask-Caching |2.3.0|
+|Flask-HTTPAuth |4.8.0|
+|Flask-SQLAlchemy |3.1.1|
+|GitPython |3.1.46 |
+|googleapis-common-protos |1.70.0|
+|grpcio |1.75.0|
+|grpcio-status |1.75.0|
+|grpcio-tools |1.75.0|
+|gunicorn |23.0.0|
+|h5py | 3.12.1 |
+|httpx | 0.27.2 |
+|ipython | X |
+|Jinja2 | 3.1.4 |
+|kafka-python |2.0.2|
+|kubernetes |31.0.0|
+|lxml|5.1.0|
+|matplotlib|3.9.2|
+|next-asyncio|X |
+|num2words|0.5.13|
+|numpy|2.1.3|
+|pandas|2.2.3|
+|paramiko|4.0.0|
+|pexpect|4.9.0|
+|protobuf|6.32.1|
+|psutil|6.1.0|
+|PySocks|1.7.1|
+|PyYAML|6.0.2|
+|pytest|8.3.3|
+|python-ipmi|0.5.7|
+|pytz|2024.2 |
+|requests|2.32.3|
+|rich|13.9.4|
+|rsa|4.9|
+|setuptools|65.5.0|
+|sh|2.1.0|
+|textual|0.87.1|
+|textual_dev|1.8.0|
+|types-grpcio|1.0.0.20251009|
+|types-protobuf|6.32.1.20251210|
+|tqdm|X|
+
+
