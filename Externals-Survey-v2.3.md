@@ -114,52 +114,52 @@ Another change is that CMake 4.1.2 was being built with `openssh` as a Spack dep
 
 For this iteration of the externals test build, the Python packages' versions were bumped. As you can see from the spreadsheet at the top of this document, as compared to `EXTFD_DEV_260107_A9`, all the Spack packages were the same version. The versions used in the bump were determined by applying `poetry install` in a directory with the `scripts/version_surveys/pyproject.toml` from the `abf9daa8594b26cd031a8eb4b9b3386fc61fdcdb` commit of the `johnfreeman/issue510_externals_v2.3` copied into it, and with Python v3.12.12 from Spack loaded. Notice that in general my policy was to let versions float upwards where possible, with a couple of exceptions (e.g., I didn't change the versions of `grpcio` and the other packages which I'd bumped back in the fall on CCM's request, https://github.com/DUNE-DAQ/daq-deliverables/issues/197). Notice also that I tended to just include directly-imported packages in the `pyproject.toml`, and that a few packages were dropped and a few were added, as befitting a year of Python codebase development. More details are given in the comment for commit `60742c7f76a423878755676f1a3125be17e33cb7`. A side-by-side comparison of these packages is:
 
-|                | Current        | 
-|------|-------|
-|click | 8.1.7 |
-|click-didyoumean | 0.3.1|
-|click-shell | 2.1|
-|colorama |0.4.6|
-|Flask |3.1.0|
-|Flask-Caching |2.3.0|
-|Flask-HTTPAuth |4.8.0|
-|Flask-SQLAlchemy |3.1.1|
-|GitPython |3.1.46 |
-|googleapis-common-protos |1.70.0|
-|grpcio |1.75.0|
-|grpcio-status |1.75.0|
-|grpcio-tools |1.75.0|
-|gunicorn |23.0.0|
-|h5py | 3.12.1 |
-|httpx | 0.27.2 |
-|ipython | X |
-|Jinja2 | 3.1.4 |
-|kafka-python |2.0.2|
-|kubernetes |31.0.0|
-|lxml|5.1.0|
-|matplotlib|3.9.2|
-|next-asyncio|X |
-|num2words|0.5.13|
-|numpy|2.1.3|
-|pandas|2.2.3|
-|paramiko|4.0.0|
-|pexpect|4.9.0|
-|protobuf|6.32.1|
-|psutil|6.1.0|
-|PySocks|1.7.1|
-|PyYAML|6.0.2|
-|pytest|8.3.3|
-|python-ipmi|0.5.7|
-|pytz|2024.2 |
-|requests|2.32.3|
-|rich|13.9.4|
-|rsa|4.9|
-|setuptools|65.5.0|
-|sh|2.1.0|
-|textual|0.87.1|
-|textual_dev|1.8.0|
-|types-grpcio|1.0.0.20251009|
-|types-protobuf|6.32.1.20251210|
-|tqdm|X|
+|                | Current        | EXTFD_DEV_260109_A9|
+|------|-------|------|
+|click | 8.1.7 |8.3.1|
+|click-didyoumean | 0.3.1|" |
+|click-shell | 2.1|" |
+|colorama |0.4.6|" |
+|Flask |3.1.0|3.1.2|
+|Flask-Caching |2.3.0|2.3.1|
+|Flask-HTTPAuth |4.8.0|"|
+|Flask-SQLAlchemy |3.1.1|"|
+|GitPython |3.1.46 |" |
+|googleapis-common-protos |1.70.0|"|
+|grpcio |1.75.0|"|
+|grpcio-status |1.75.0|"|
+|grpcio-tools |1.75.0|"|
+|gunicorn |23.0.0|"|
+|h5py | 3.12.1 |3.15.1|
+|httpx | 0.27.2 |0.28.1|
+|ipython | X |9.9.0|
+|Jinja2 | 3.1.4 |3.1.6|
+|kafka-python |2.0.2|2.3.0|
+|kubernetes |31.0.0|34.1.0|
+|lxml|5.1.0|6.0.2|
+|matplotlib|3.9.2|3.10.8|
+|next-asyncio|X |1.6.0|
+|num2words|0.5.13|0.5.14|
+|numpy|2.1.3|2.4.0|
+|pandas|2.2.3|2.3.3|
+|paramiko|4.0.0|"|
+|pexpect|4.9.0|"|
+|protobuf|6.32.1|6.33.2|
+|psutil|6.1.0|7.2.1|
+|PySocks|1.7.1|"|
+|PyYAML|6.0.2|6.0.3|
+|pytest|8.3.3|9.0.2|
+|python-ipmi|0.5.7|0.5.8|
+|pytz|2024.2 |2025.2|
+|requests|2.32.3|2.32.5|
+|rich|13.9.4|14.2.0|
+|rsa|4.9|4.9.1|
+|setuptools|65.5.0|80.9.0|
+|sh|2.1.0|2.2.2|
+|textual|0.87.1|7.0.2|
+|textual_dev|1.8.0|"|
+|types-grpcio|1.0.0.20251009|"|
+|types-protobuf|6.32.1.20251210|"|
+|tqdm|X|4.67.1|
 
 
