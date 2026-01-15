@@ -114,7 +114,11 @@ Another change is that CMake 4.1.2 was being built with `openssh` as a Spack dep
 
 # Notes on EXTFD_DEV_260109_A9
 
-For this iteration of the externals test build, the Python packages' versions were bumped. As you can see from the spreadsheet at the top of this document, as compared to `EXTFD_DEV_260107_A9`, all the Spack packages were the same version. The versions used in the bump were determined by applying `poetry install` in a directory with the `scripts/version_surveys/pyproject.toml` from the `abf9daa8594b26cd031a8eb4b9b3386fc61fdcdb` commit of the `johnfreeman/issue510_externals_v2.3` copied into it, and with Python v3.12.12 from Spack loaded. Notice that in general my policy was to let versions float upwards where possible, with a couple of exceptions (e.g., I didn't change the versions of `grpcio` and the other packages which I'd bumped back in the fall on CCM's request, https://github.com/DUNE-DAQ/daq-deliverables/issues/197). Notice also that I tended to just include directly-imported packages in the `pyproject.toml`, and that a few packages were dropped and a few were added, as befitting a year of Python codebase development. More details are given in the comment for commit `60742c7f76a423878755676f1a3125be17e33cb7`. A side-by-side comparison of these packages is:
+For this iteration of the externals test build, the Python packages' versions were bumped. As you can see from the spreadsheet at the top of this document, as compared to `EXTFD_DEV_260107_A9`, all the Spack packages were the same version. The versions used in the bump were determined by applying `poetry install` in a directory with the `scripts/version_surveys/pyproject.toml` from the `abf9daa8594b26cd031a8eb4b9b3386fc61fdcdb` commit of the `johnfreeman/issue510_externals_v2.3` copied into it, and with Python v3.12.12 from Spack loaded. Notice that in general my policy was to let versions float upwards where possible, with a couple of exceptions (e.g., I didn't change the versions of `grpcio` and the other packages which I'd bumped back in the fall on CCM's request, https://github.com/DUNE-DAQ/daq-deliverables/issues/197). Notice also that I tended to just include directly-imported packages in the `pyproject.toml`, and that a few packages were dropped and a few were added, as befitting a year of Python codebase development. More details are given in the comment for commit `60742c7f76a423878755676f1a3125be17e33cb7`.
+
+Note that with the bump of the Python externals, the `zope.*` warnings I mentioned in the discussion of `EXTFD_DEV_260103_A9` are now gone. 
+
+A side-by-side comparison of the Python external packages is:
 
 |                | Current        | EXTFD_DEV_260109_A9|
 |------|-------|------|
@@ -164,4 +168,12 @@ For this iteration of the externals test build, the Python packages' versions we
 |types-protobuf|6.32.1.20251210|"|
 |tqdm|X|4.67.1|
 
+# Notes on EXTFD_DEV_260115_A9
 
+Home stretch. Here, I opportunistically bumped the versions of `openmpi` and `rclone`. I also looked into bumping the version of `dpdk`, but `23.03` didn't build out-of-the-box with `gcc 14.3.0` and it's late enough in this project that I didn't think playing with flags, patches, etc. to get it to build is worth the time and risk. 
+
+Note also that I added a patch to CMake `4.1.2` intended to suppress the deeply-annoying `CMP0116` warning I mention earlier. It's not perfect, but it's an improvement. 
+
+Integration tests (continue to) [pass](https://github.com/DUNE-DAQ/daq-release/actions/runs/21037117774)
+
+At this point, I believe my focus can shift to making changes to the `daq-buildtools` and `styleguide` repos to minimize warnings brought on by the version bumps (especially of CMake). 
