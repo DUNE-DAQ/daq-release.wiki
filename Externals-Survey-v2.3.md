@@ -177,3 +177,11 @@ Note also that I added a patch to CMake `4.1.2` intended to suppress the deeply-
 Integration tests (continue to) [pass](https://github.com/DUNE-DAQ/daq-release/actions/runs/21037117774)
 
 At this point, I believe my focus can shift to making changes to the `daq-buildtools` and `styleguide` repos to minimize warnings brought on by the version bumps (especially of CMake). 
+
+_Update, Jan-20-2026_
+
+PRs for the changes I mention right above are available:
+
+https://github.com/DUNE-DAQ/daq-buildtools/pull/330
+
+https://github.com/DUNE-DAQ/styleguide/pull/17
